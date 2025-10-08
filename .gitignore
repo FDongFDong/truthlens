@@ -114,6 +114,11 @@ pids/
 .eslintcache
 .stylelintcache
 
+# Application cache
+.cache/
+*.cache.json
+*-cache.json
+
 # Vite cache
 frontend/node_modules/.vite/
 
