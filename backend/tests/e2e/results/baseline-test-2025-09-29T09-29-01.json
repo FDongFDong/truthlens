@@ -1,0 +1,828 @@
+{
+  "timestamp": "2025-09-29T09:28:30.454Z",
+  "dataset_info": {
+    "total_samples": 20,
+    "human_samples": 10,
+    "ai_samples": 10
+  },
+  "lite_mode": [
+    {
+      "id": "human_001",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 38,
+      "processingTimeMs": 415,
+      "category": "casual_conversation",
+      "difficulty": "easy",
+      "style": "informal",
+      "length": "short"
+    },
+    {
+      "id": "human_002",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 44,
+      "processingTimeMs": 682,
+      "category": "blog_post",
+      "difficulty": "medium",
+      "style": "personal_narrative",
+      "length": "medium"
+    },
+    {
+      "id": "human_003",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 581,
+      "category": "news_article",
+      "difficulty": "medium",
+      "style": "objective_reporting",
+      "length": "medium"
+    },
+    {
+      "id": "human_004",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 487,
+      "category": "academic_paper",
+      "difficulty": "hard",
+      "style": "academic_formal",
+      "length": "medium"
+    },
+    {
+      "id": "human_005",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 588,
+      "category": "business_email",
+      "difficulty": "medium",
+      "style": "formal_business",
+      "length": "medium"
+    },
+    {
+      "id": "human_006",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 44,
+      "processingTimeMs": 612,
+      "category": "literary_fiction",
+      "difficulty": "hard",
+      "style": "literary_narrative",
+      "length": "medium"
+    },
+    {
+      "id": "human_007",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 38,
+      "processingTimeMs": 448,
+      "category": "social_media",
+      "difficulty": "easy",
+      "style": "emotional_complaint",
+      "length": "short"
+    },
+    {
+      "id": "human_008",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 38,
+      "processingTimeMs": 547,
+      "category": "recipe_tutorial",
+      "difficulty": "easy",
+      "style": "instructional_personal",
+      "length": "medium"
+    },
+    {
+      "id": "human_009",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 41,
+      "processingTimeMs": 578,
+      "category": "movie_review",
+      "difficulty": "medium",
+      "style": "subjective_review",
+      "length": "medium"
+    },
+    {
+      "id": "human_010",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 622,
+      "category": "tech_blog",
+      "difficulty": "medium",
+      "style": "technical_personal",
+      "length": "medium"
+    },
+    {
+      "id": "ai_001",
+      "ground_truth": "ai",
+      "predicted": "human",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 664,
+      "category": "formal_notice",
+      "difficulty": "easy",
+      "style": "institutional_formal",
+      "length": "medium"
+    },
+    {
+      "id": "ai_002",
+      "ground_truth": "ai",
+      "predicted": "human",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 612,
+      "category": "educational_content",
+      "difficulty": "medium",
+      "style": "explanatory_formal",
+      "length": "medium"
+    },
+    {
+      "id": "ai_003",
+      "ground_truth": "ai",
+      "predicted": "human",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 611,
+      "category": "product_description",
+      "difficulty": "easy",
+      "style": "marketing_copy",
+      "length": "medium"
+    },
+    {
+      "id": "ai_004",
+      "ground_truth": "ai",
+      "predicted": "human",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 566,
+      "category": "news_summary",
+      "difficulty": "medium",
+      "style": "objective_reporting",
+      "length": "medium"
+    },
+    {
+      "id": "ai_005",
+      "ground_truth": "ai",
+      "predicted": "human",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 628,
+      "category": "essay",
+      "difficulty": "medium",
+      "style": "persuasive_formal",
+      "length": "medium"
+    },
+    {
+      "id": "ai_006",
+      "ground_truth": "ai",
+      "predicted": "human",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 622,
+      "category": "technical_documentation",
+      "difficulty": "hard",
+      "style": "technical_formal",
+      "length": "medium"
+    },
+    {
+      "id": "ai_007",
+      "ground_truth": "ai",
+      "predicted": "human",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 561,
+      "category": "marketing_copy",
+      "difficulty": "easy",
+      "style": "promotional",
+      "length": "medium"
+    },
+    {
+      "id": "ai_008",
+      "ground_truth": "ai",
+      "predicted": "human",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 545,
+      "category": "faq_response",
+      "difficulty": "easy",
+      "style": "customer_service",
+      "length": "medium"
+    },
+    {
+      "id": "ai_009",
+      "ground_truth": "ai",
+      "predicted": "human",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 544,
+      "category": "creative_story",
+      "difficulty": "medium",
+      "style": "fairy_tale",
+      "length": "medium"
+    },
+    {
+      "id": "ai_010",
+      "ground_truth": "ai",
+      "predicted": "human",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 601,
+      "category": "analysis_report",
+      "difficulty": "hard",
+      "style": "business_analytical",
+      "length": "medium"
+    }
+  ],
+  "pro_mode": [
+    {
+      "id": "human_001",
+      "ground_truth": "human",
+      "predicted": "ai",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 77,
+      "processingTimeMs": 635,
+      "category": "casual_conversation",
+      "difficulty": "easy",
+      "style": "informal",
+      "length": "short",
+      "suggestions": 3
+    },
+    {
+      "id": "human_002",
+      "ground_truth": "human",
+      "predicted": "ai",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 59,
+      "processingTimeMs": 866,
+      "category": "blog_post",
+      "difficulty": "medium",
+      "style": "personal_narrative",
+      "length": "medium",
+      "suggestions": 2
+    },
+    {
+      "id": "human_003",
+      "ground_truth": "human",
+      "predicted": "ai",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 70,
+      "processingTimeMs": 766,
+      "category": "news_article",
+      "difficulty": "medium",
+      "style": "objective_reporting",
+      "length": "medium",
+      "suggestions": 2
+    },
+    {
+      "id": "human_004",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 670,
+      "category": "academic_paper",
+      "difficulty": "hard",
+      "style": "academic_formal",
+      "length": "medium",
+      "suggestions": 1
+    },
+    {
+      "id": "human_005",
+      "ground_truth": "human",
+      "predicted": "ai",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 70,
+      "processingTimeMs": 771,
+      "category": "business_email",
+      "difficulty": "medium",
+      "style": "formal_business",
+      "length": "medium",
+      "suggestions": 2
+    },
+    {
+      "id": "human_006",
+      "ground_truth": "human",
+      "predicted": "ai",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 59,
+      "processingTimeMs": 795,
+      "category": "literary_fiction",
+      "difficulty": "hard",
+      "style": "literary_narrative",
+      "length": "medium",
+      "suggestions": 1
+    },
+    {
+      "id": "human_007",
+      "ground_truth": "human",
+      "predicted": "ai",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 63,
+      "processingTimeMs": 630,
+      "category": "social_media",
+      "difficulty": "easy",
+      "style": "emotional_complaint",
+      "length": "short",
+      "suggestions": 1
+    },
+    {
+      "id": "human_008",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 38,
+      "processingTimeMs": 731,
+      "category": "recipe_tutorial",
+      "difficulty": "easy",
+      "style": "instructional_personal",
+      "length": "medium",
+      "suggestions": 0
+    },
+    {
+      "id": "human_009",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 41,
+      "processingTimeMs": 764,
+      "category": "movie_review",
+      "difficulty": "medium",
+      "style": "subjective_review",
+      "length": "medium",
+      "suggestions": 2
+    },
+    {
+      "id": "human_010",
+      "ground_truth": "human",
+      "predicted": "human",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 804,
+      "category": "tech_blog",
+      "difficulty": "medium",
+      "style": "technical_personal",
+      "length": "medium",
+      "suggestions": 2
+    },
+    {
+      "id": "ai_001",
+      "ground_truth": "ai",
+      "predicted": "ai",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 70,
+      "processingTimeMs": 847,
+      "category": "formal_notice",
+      "difficulty": "easy",
+      "style": "institutional_formal",
+      "length": "medium",
+      "suggestions": 2
+    },
+    {
+      "id": "ai_002",
+      "ground_truth": "ai",
+      "predicted": "ai",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 70,
+      "processingTimeMs": 795,
+      "category": "educational_content",
+      "difficulty": "medium",
+      "style": "explanatory_formal",
+      "length": "medium",
+      "suggestions": 2
+    },
+    {
+      "id": "ai_003",
+      "ground_truth": "ai",
+      "predicted": "ai",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 62,
+      "processingTimeMs": 793,
+      "category": "product_description",
+      "difficulty": "easy",
+      "style": "marketing_copy",
+      "length": "medium",
+      "suggestions": 2
+    },
+    {
+      "id": "ai_004",
+      "ground_truth": "ai",
+      "predicted": "human",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 749,
+      "category": "news_summary",
+      "difficulty": "medium",
+      "style": "objective_reporting",
+      "length": "medium",
+      "suggestions": 2
+    },
+    {
+      "id": "ai_005",
+      "ground_truth": "ai",
+      "predicted": "ai",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 62,
+      "processingTimeMs": 814,
+      "category": "essay",
+      "difficulty": "medium",
+      "style": "persuasive_formal",
+      "length": "medium",
+      "suggestions": 2
+    },
+    {
+      "id": "ai_006",
+      "ground_truth": "ai",
+      "predicted": "human",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 805,
+      "category": "technical_documentation",
+      "difficulty": "hard",
+      "style": "technical_formal",
+      "length": "medium",
+      "suggestions": 2
+    },
+    {
+      "id": "ai_007",
+      "ground_truth": "ai",
+      "predicted": "human",
+      "correct": false,
+      "confidence": 0.95,
+      "aiProbability": 47,
+      "processingTimeMs": 740,
+      "category": "marketing_copy",
+      "difficulty": "easy",
+      "style": "promotional",
+      "length": "medium",
+      "suggestions": 2
+    },
+    {
+      "id": "ai_008",
+      "ground_truth": "ai",
+      "predicted": "ai",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 57,
+      "processingTimeMs": 728,
+      "category": "faq_response",
+      "difficulty": "easy",
+      "style": "customer_service",
+      "length": "medium",
+      "suggestions": 2
+    },
+    {
+      "id": "ai_009",
+      "ground_truth": "ai",
+      "predicted": "ai",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 62,
+      "processingTimeMs": 725,
+      "category": "creative_story",
+      "difficulty": "medium",
+      "style": "fairy_tale",
+      "length": "medium",
+      "suggestions": 1
+    },
+    {
+      "id": "ai_010",
+      "ground_truth": "ai",
+      "predicted": "ai",
+      "correct": true,
+      "confidence": 0.95,
+      "aiProbability": 62,
+      "processingTimeMs": 781,
+      "category": "analysis_report",
+      "difficulty": "hard",
+      "style": "business_analytical",
+      "length": "medium",
+      "suggestions": 2
+    }
+  ],
+  "summary": {
+    "lite_mode": {
+      "accuracy": {
+        "accuracy": "50.00",
+        "correct": 10,
+        "total": 20
+      },
+      "performance": {
+        "avg": "575.70",
+        "median": "584.50",
+        "p95": 682,
+        "min": 415,
+        "max": 682
+      },
+      "analysis": {
+        "categories": {
+          "casual_conversation": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "blog_post": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "news_article": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "academic_paper": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "business_email": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "literary_fiction": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "social_media": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "recipe_tutorial": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "movie_review": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "tech_blog": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "formal_notice": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "educational_content": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "product_description": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "news_summary": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "essay": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "technical_documentation": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "marketing_copy": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "faq_response": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "creative_story": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "analysis_report": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          }
+        },
+        "difficulties": {
+          "easy": {
+            "correct": 3,
+            "total": 7,
+            "accuracy": "42.86"
+          },
+          "medium": {
+            "correct": 5,
+            "total": 9,
+            "accuracy": "55.56"
+          },
+          "hard": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": "50.00"
+          }
+        }
+      }
+    },
+    "pro_mode": {
+      "accuracy": {
+        "accuracy": "55.00",
+        "correct": 11,
+        "total": 20
+      },
+      "performance": {
+        "avg": "760.45",
+        "median": "768.50",
+        "p95": 866,
+        "min": 630,
+        "max": 866
+      },
+      "analysis": {
+        "categories": {
+          "casual_conversation": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "blog_post": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "news_article": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "academic_paper": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "business_email": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "literary_fiction": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "social_media": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "recipe_tutorial": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "movie_review": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "tech_blog": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "formal_notice": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "educational_content": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "product_description": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "news_summary": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "essay": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "technical_documentation": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "marketing_copy": {
+            "correct": 0,
+            "total": 1,
+            "accuracy": "0.00"
+          },
+          "faq_response": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "creative_story": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          },
+          "analysis_report": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": "100.00"
+          }
+        },
+        "difficulties": {
+          "easy": {
+            "correct": 4,
+            "total": 7,
+            "accuracy": "57.14"
+          },
+          "medium": {
+            "correct": 5,
+            "total": 9,
+            "accuracy": "55.56"
+          },
+          "hard": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": "50.00"
+          }
+        }
+      }
+    },
+    "mode_comparison": {
+      "accuracy_difference": "5.00",
+      "avg_time_difference": "184.75"
+    }
+  }
+}

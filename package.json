@@ -1,0 +1,55 @@
+{
+  "name": "truthlens",
+  "version": "1.0.0",
+  "description": "TruthLens AI 작성 확률 분석 웹앱",
+  "private": true,
+  "scripts": {
+    "start": "./start-all.sh",
+    "start:win": "start-all.bat",
+    "dev": "./start-all.sh",
+    "build": "pnpm run build:frontend && pnpm run build:backend",
+    "build:frontend": "cd frontend && pnpm run build",
+    "build:backend": "cd backend && pnpm run build",
+    "test": "pnpm run test:frontend && pnpm run test:backend",
+    "test:frontend": "cd frontend && pnpm run test",
+    "test:backend": "cd backend && pnpm run test",
+    "lint": "pnpm run lint:frontend && pnpm run lint:backend",
+    "lint:frontend": "cd frontend && pnpm run lint",
+    "lint:backend": "cd backend && pnpm run lint",
+    "lint:check": "./scripts/lint-check.sh",
+    "lint:check:frontend": "./scripts/lint-check.sh --frontend-only",
+    "lint:check:backend": "./scripts/lint-check.sh --backend-only",
+    "lint:fix": "./scripts/lint-check.sh --fix",
+    "typecheck": "pnpm run typecheck:frontend && pnpm run typecheck:backend",
+    "typecheck:frontend": "cd frontend && pnpm run typecheck",
+    "typecheck:backend": "cd backend && pnpm run typecheck",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "clean": "rm -rf frontend/node_modules backend/node_modules frontend/dist backend/dist",
+    "install:all": "cd frontend && pnpm install && cd ../backend && pnpm install"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/truthlens/truthlens.git"
+  },
+  "author": "TruthLens Team",
+  "license": "MIT",
+  "keywords": [
+    "ai",
+    "korean",
+    "text-analysis",
+    "machine-learning",
+    "react",
+    "typescript",
+    "express"
+  ]
+}

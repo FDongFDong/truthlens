@@ -1,0 +1,195 @@
+{
+  "error": "page.waitForURL: Timeout 60000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/results/**\" until \"load\"\n============================================================",
+  "stack": "page.waitForURL: Timeout 60000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/results/**\" until \"load\"\n============================================================\n    at runE2ETest (/Users/goodblock/Project/TruthLens/e2e-test/playwright-e2e-test.js:110:16)",
+  "networkLog": [
+    {
+      "type": "request",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health",
+      "method": "GET",
+      "timestamp": "2025-10-03T09:41:46.967Z"
+    },
+    {
+      "type": "request",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health/metrics",
+      "method": "GET",
+      "timestamp": "2025-10-03T09:41:46.969Z"
+    },
+    {
+      "type": "response",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health",
+      "status": 200,
+      "timestamp": "2025-10-03T09:41:47.056Z",
+      "body": {
+        "success": true,
+        "message": "Health check completed",
+        "data": {
+          "status": "healthy",
+          "timestamp": "2025-10-03T09:41:47.002Z",
+          "uptime": 7265,
+          "version": "1.0.0",
+          "environment": "development",
+          "services": {
+            "database": "healthy",
+            "redis": "healthy",
+            "ai_service": "healthy"
+          },
+          "metrics": {
+            "memory_usage": {
+              "used": 43,
+              "total": 45,
+              "percentage": 96
+            },
+            "cpu_usage": 0,
+            "request_count": 0
+          }
+        },
+        "timestamp": "2025-10-03T09:41:47.002Z",
+        "requestId": "d28cde46-4c51-48fa-83e2-4548e4ca4bc6"
+      }
+    },
+    {
+      "type": "response",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health/metrics",
+      "status": 200,
+      "timestamp": "2025-10-03T09:41:47.056Z",
+      "body": {
+        "memory": {
+          "used": 43,
+          "total": 45,
+          "percentage": 96
+        },
+        "cpu": {
+          "usage": 100,
+          "load": [
+            13.79,
+            7.4,
+            5.33
+          ]
+        },
+        "requests": {
+          "total": 4,
+          "success": 4,
+          "error": 0,
+          "averageResponseTime": 0
+        },
+        "uptime": 7265,
+        "timestamp": "2025-10-03T09:41:47.001Z"
+      }
+    },
+    {
+      "type": "request",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health",
+      "method": "GET",
+      "timestamp": "2025-10-03T09:42:17.058Z"
+    },
+    {
+      "type": "response",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health",
+      "status": 200,
+      "timestamp": "2025-10-03T09:42:17.144Z",
+      "body": {
+        "success": true,
+        "message": "Health check completed",
+        "data": {
+          "status": "healthy",
+          "timestamp": "2025-10-03T09:42:17.102Z",
+          "uptime": 7295,
+          "version": "1.0.0",
+          "environment": "development",
+          "services": {
+            "database": "healthy",
+            "redis": "healthy",
+            "ai_service": "healthy"
+          },
+          "metrics": {
+            "memory_usage": {
+              "used": 43,
+              "total": 45,
+              "percentage": 96
+            },
+            "cpu_usage": 0,
+            "request_count": 0
+          }
+        },
+        "timestamp": "2025-10-03T09:42:17.102Z",
+        "requestId": "285dfc63-c4a3-4008-952b-3826cc3e45b7"
+      }
+    },
+    {
+      "type": "request",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health/metrics",
+      "method": "GET",
+      "timestamp": "2025-10-03T09:42:47.062Z"
+    },
+    {
+      "type": "request",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health",
+      "method": "GET",
+      "timestamp": "2025-10-03T09:42:47.148Z"
+    },
+    {
+      "type": "response",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health/metrics",
+      "status": 200,
+      "timestamp": "2025-10-03T09:42:47.156Z",
+      "body": {
+        "memory": {
+          "used": 42,
+          "total": 45,
+          "percentage": 95
+        },
+        "cpu": {
+          "usage": 100,
+          "load": [
+            16.12,
+            8.87,
+            5.99
+          ]
+        },
+        "requests": {
+          "total": 5,
+          "success": 5,
+          "error": 0,
+          "averageResponseTime": 0
+        },
+        "uptime": 7325,
+        "timestamp": "2025-10-03T09:42:47.110Z"
+      }
+    },
+    {
+      "type": "response",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health",
+      "status": 200,
+      "timestamp": "2025-10-03T09:42:47.247Z",
+      "body": {
+        "success": true,
+        "message": "Health check completed",
+        "data": {
+          "status": "healthy",
+          "timestamp": "2025-10-03T09:42:47.199Z",
+          "uptime": 7325,
+          "version": "1.0.0",
+          "environment": "development",
+          "services": {
+            "database": "healthy",
+            "redis": "healthy",
+            "ai_service": "healthy"
+          },
+          "metrics": {
+            "memory_usage": {
+              "used": 43,
+              "total": 45,
+              "percentage": 96
+            },
+            "cpu_usage": 0,
+            "request_count": 0
+          }
+        },
+        "timestamp": "2025-10-03T09:42:47.199Z",
+        "requestId": "518d883c-a178-4808-b6c6-d676bba37260"
+      }
+    }
+  ],
+  "consoleMessages": [],
+  "timestamp": "2025-10-03T09:42:56.283Z"
+}

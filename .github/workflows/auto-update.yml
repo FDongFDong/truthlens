@@ -1,0 +1,353 @@
+# ==============================================
+# TruthLens 자동 의존성 업데이트 및 롤백 메커니즘
+# Dependabot + 자동 테스트 + 스마트 롤백
+# ==============================================
+
+name: 🔄 자동 업데이트 & 롤백
+
+on:
+  schedule:
+    # 매주 월요일 오전 9시에 의존성 업데이트 체크
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+    inputs:
+      update_type:
+        description: '업데이트 타입'
+        required: false
+        default: 'patch'
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+      component:
+        description: '컴포넌트 선택'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - backend
+          - frontend
+
+env:
+  NODE_VERSION: '20'
+  PNPM_VERSION: '8.15.0'
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+jobs:
+  # ==============================================
+  # 의존성 업데이트 체크
+  # ==============================================
+  check-updates:
+    name: 🔍 의존성 업데이트 체크
+    runs-on: ubuntu-latest
+
+    outputs:
+      backend-updates: ${{ steps.check-backend.outputs.updates }}
+      frontend-updates: ${{ steps.check-frontend.outputs.updates }}
+      security-updates: ${{ steps.check-security.outputs.updates }}
+
+    steps:
+      - name: 📥 코드 체크아웃
+        uses: actions/checkout@v4
+
+      - name: ⚡ Node.js 설정
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: 📦 pnpm 설치
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: 🔍 백엔드 업데이트 체크
+        id: check-backend
+        if: github.event.inputs.component == 'all' || github.event.inputs.component == 'backend' || github.event.inputs.component == ''
+        working-directory: ./backend
+        run: |
+          pnpm install
+
+          # 업데이트 가능한 패키지 체크
+          updates=$(pnpm outdated --format json || echo '{}')
+          echo "updates<<EOF" >> $GITHUB_OUTPUT
+          echo "$updates" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+          # 업데이트 수량 체크
+          update_count=$(echo "$updates" | jq -r 'keys | length' 2>/dev/null || echo "0")
+          echo "백엔드 업데이트 가능 패키지: $update_count개"
+
+      - name: 🔍 프론트엔드 업데이트 체크
+        id: check-frontend
+        if: github.event.inputs.component == 'all' || github.event.inputs.component == 'frontend' || github.event.inputs.component == ''
+        working-directory: ./frontend
+        run: |
+          pnpm install
+
+          # 업데이트 가능한 패키지 체크
+          updates=$(pnpm outdated --format json || echo '{}')
+          echo "updates<<EOF" >> $GITHUB_OUTPUT
+          echo "$updates" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+          # 업데이트 수량 체크
+          update_count=$(echo "$updates" | jq -r 'keys | length' 2>/dev/null || echo "0")
+          echo "프론트엔드 업데이트 가능 패키지: $update_count개"
+
+      - name: 🛡️ 보안 업데이트 체크
+        id: check-security
+        run: |
+          echo "🛡️ 보안 업데이트 체크"
+
+          # 백엔드 보안 감사
+          cd backend
+          backend_security=$(pnpm audit --json || echo '{"vulnerabilities":{}}')
+
+          # 프론트엔드 보안 감사
+          cd ../frontend
+          frontend_security=$(pnpm audit --json || echo '{"vulnerabilities":{}}')
+
+          # 보안 업데이트 정보 합계
+          security_updates="{\"backend\": $backend_security, \"frontend\": $frontend_security}"
+          echo "updates<<EOF" >> $GITHUB_OUTPUT
+          echo "$security_updates" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+  # ==============================================
+  # 자동 의존성 업데이트 (패치/마이너)
+  # ==============================================
+  auto-update:
+    name: 🚀 자동 의존성 업데이트
+    runs-on: ubuntu-latest
+    needs: check-updates
+    if: github.event.inputs.update_type != 'major'
+
+    strategy:
+      matrix:
+        component: [backend, frontend]
+
+    steps:
+      - name: 📥 코드 체크아웃
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: ⚡ Node.js 설정
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: 📦 pnpm 설치
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: 🔄 ${{ matrix.component }} 의존성 업데이트
+        working-directory: ./${{ matrix.component }}
+        run: |
+          echo "🔄 ${{ matrix.component }} 의존성 업데이트 시작"
+
+          # 현재 버전 백업
+          cp package.json package.json.backup
+          cp pnpm-lock.yaml pnpm-lock.yaml.backup 2>/dev/null || true
+
+          # 업데이트 타입에 따른 업데이트
+          case "${{ github.event.inputs.update_type || 'patch' }}" in
+            "patch")
+              echo "🔧 패치 업데이트만 적용"
+              pnpm update --latest
+              ;;
+            "minor")
+              echo "🔧 마이너 업데이트까지 적용"
+              pnpm update --latest
+              ;;
+          esac
+
+          echo "✅ ${{ matrix.component }} 의존성 업데이트 완료"
+
+      - name: 🧪 업데이트 후 테스트
+        working-directory: ./${{ matrix.component }}
+        run: |
+          echo "🧪 업데이트 후 ${{ matrix.component }} 테스트"
+
+          # 의존성 설치
+          pnpm install
+
+          # 타입 체크
+          if [ "${{ matrix.component }}" = "backend" ]; then
+            pnpm run type-check
+          else
+            pnpm run typecheck
+          fi
+
+          # 린트 체크
+          pnpm run lint
+
+          # 단위 테스트
+          pnpm run test || exit 1
+
+          echo "✅ ${{ matrix.component }} 테스트 통과"
+
+      - name: 🏗️ 빌드 테스트
+        working-directory: ./${{ matrix.component }}
+        run: |
+          echo "🏗️ ${{ matrix.component }} 빌드 테스트"
+          pnpm run build
+          echo "✅ ${{ matrix.component }} 빌드 성공"
+
+      - name: 📊 변경사항 분석
+        working-directory: ./${{ matrix.component }}
+        run: |
+          echo "📊 ${{ matrix.component }} 변경사항 분석"
+
+          # package.json 차이점 확인
+          if diff package.json.backup package.json > package-diff.txt; then
+            echo "변경사항 없음"
+          else
+            echo "📦 패키지 변경사항:"
+            cat package-diff.txt
+          fi
+
+      - name: 🔙 실패 시 롤백
+        if: failure()
+        working-directory: ./${{ matrix.component }}
+        run: |
+          echo "🔙 ${{ matrix.component }} 업데이트 롤백"
+          cp package.json.backup package.json
+          [ -f pnpm-lock.yaml.backup ] && cp pnpm-lock.yaml.backup pnpm-lock.yaml || true
+          pnpm install
+          echo "✅ ${{ matrix.component }} 롤백 완료"
+
+      - name: 📝 PR 생성 준비
+        if: success()
+        run: |
+          # Git 설정
+          git config --global user.name "TruthLens Bot"
+          git config --global user.email "bot@truthlens.ai"
+
+          # 변경사항 커밋
+          git add .
+          if git diff --staged --quiet; then
+            echo "변경사항 없음"
+          else
+            git commit -m "🔄 자동 의존성 업데이트 (${{ matrix.component }}): ${{ github.event.inputs.update_type || 'patch' }}"
+          fi
+
+  # ==============================================
+  # 보안 업데이트 (자동 적용)
+  # ==============================================
+  security-update:
+    name: 🛡️ 보안 업데이트
+    runs-on: ubuntu-latest
+    needs: check-updates
+
+    steps:
+      - name: 📥 코드 체크아웃
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: ⚡ Node.js 설정
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: 📦 pnpm 설치
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: 🛡️ 백엔드 보안 업데이트
+        working-directory: ./backend
+        run: |
+          echo "🛡️ 백엔드 보안 업데이트"
+          pnpm install
+
+          # 보안 취약점 자동 수정
+          pnpm audit --fix || echo "일부 수정 불가능한 취약점 존재"
+
+          # 중간 위험도 이상만 체크
+          pnpm audit --audit-level moderate
+
+      - name: 🛡️ 프론트엔드 보안 업데이트
+        working-directory: ./frontend
+        run: |
+          echo "🛡️ 프론트엔드 보안 업데이트"
+          pnpm install
+
+          # 보안 취약점 자동 수정
+          pnpm audit --fix || echo "일부 수정 불가능한 취약점 존재"
+
+          # 중간 위험도 이상만 체크
+          pnpm audit --audit-level moderate
+
+      - name: 🧪 보안 업데이트 후 전체 테스트
+        run: |
+          echo "🧪 보안 업데이트 후 전체 테스트"
+
+          # 백엔드 테스트
+          cd backend
+          pnpm run test:quick
+
+          # 프론트엔드 테스트
+          cd ../frontend
+          pnpm run test
+
+      - name: 📝 보안 업데이트 PR 생성
+        if: success()
+        run: |
+          # Git 설정
+          git config --global user.name "TruthLens Security Bot"
+          git config --global user.email "security@truthlens.ai"
+
+          # 변경사항 확인 및 커밋
+          git add .
+          if git diff --staged --quiet; then
+            echo "보안 업데이트 없음"
+          else
+            git commit -m "🛡️ 자동 보안 업데이트 - 취약점 수정"
+
+            # 브랜치 생성 및 푸시
+            git checkout -b "auto-security-update-$(date +%Y%m%d)"
+            git push origin "auto-security-update-$(date +%Y%m%d)"
+
+            # PR 생성 (gh CLI 필요)
+            echo "🔗 보안 업데이트 PR 생성됨"
+          fi
+
+  # ==============================================
+  # 업데이트 결과 리포트
+  # ==============================================
+  update-report:
+    name: 📊 업데이트 리포트
+    runs-on: ubuntu-latest
+    needs: [check-updates, auto-update, security-update]
+    if: always()
+
+    steps:
+      - name: 📊 업데이트 결과 요약
+        run: |
+          echo "📊 TruthLens 의존성 업데이트 리포트"
+          echo "========================================"
+
+          echo "🔍 업데이트 체크: ${{ needs.check-updates.result }}"
+          echo "🚀 자동 업데이트: ${{ needs.auto-update.result }}"
+          echo "🛡️ 보안 업데이트: ${{ needs.security-update.result }}"
+
+          echo ""
+          echo "📈 업데이트 통계:"
+          echo "  - 업데이트 타입: ${{ github.event.inputs.update_type || 'patch' }}"
+          echo "  - 대상 컴포넌트: ${{ github.event.inputs.component || 'all' }}"
+          echo "  - 실행 시간: $(date '+%Y-%m-%d %H:%M:%S KST')"
+
+          if [ "${{ needs.auto-update.result }}" = "success" ]; then
+            echo "✅ 자동 업데이트 성공"
+          else
+            echo "❌ 자동 업데이트 실패 - 수동 검토 필요"
+          fi

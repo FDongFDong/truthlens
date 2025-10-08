@@ -1,0 +1,1226 @@
+{
+  "4dca1124123a650672511227d9164d9791bb0b87e75bf63a867f665ec0463b9d-lite": {
+    "result": {
+      "id": "237d4a8d-3560-43e1-b8e3-67a53628b53a",
+      "textHash": "4dca1124123a650672511227d9164d9791bb0b87e75bf63a867f665ec0463b9d",
+      "aiProbability": 0.685,
+      "confidence": 0.95,
+      "mode": "lite",
+      "analyzedAt": "2025-10-03T16:06:06.632Z",
+      "processingTimeMs": 508,
+      "modelInfo": {
+        "name": "TruthLens-Korean-Hybrid",
+        "version": "1.0.0",
+        "type": "hybrid"
+      },
+      "textMetrics": {
+        "characterCount": 11,
+        "wordCount": 2,
+        "sentenceCount": 1,
+        "avgSentenceLength": 11,
+        "vocabularyDiversity": 0.6200000000000001,
+        "syntaxComplexity": 0.7,
+        "posTagging": [],
+        "wordFrequency": [],
+        "koreanSpecific": {
+          "particlePattern": 0.5,
+          "endingComplexity": 0,
+          "hanjaRatio": 0,
+          "loanwordRatio": 0.5
+        },
+        "advancedLinguistics": {
+          "vocabularyDiversity": {
+            "ttr": 1,
+            "mattr": 1,
+            "hapaxRatio": 1,
+            "dislegomenaRatio": 0,
+            "yulesK": 0,
+            "brunetsW": 1.8501,
+            "honoresR": 0,
+            "guiraudsR": 1.4142,
+            "herdanC": 1,
+            "maasA2": 0
+          },
+          "sentenceRhythm": {
+            "meanLength": 10,
+            "stdDevLength": 0,
+            "coefficientVariation": 0,
+            "fanoFactor": 0,
+            "allanFactor": 0,
+            "lag1Correlation": 0
+          },
+          "punctuationPattern": {
+            "periodFreq": 0.090909,
+            "commaFreq": 0,
+            "quotationFreq": 0,
+            "ellipsisFreq": 0,
+            "punctuationBigramEntropy": 0
+          },
+          "functionalWords": {
+            "conjunctionFreq": 0,
+            "interjectionFreq": 0,
+            "styleProfile": 0
+          },
+          "sentenceCoherence": {
+            "meanCosineSimilarity": 0,
+            "similarityVariance": 0
+          },
+          "topicDrift": {
+            "jsDivergence": 0,
+            "topicConsistency": 1
+          },
+          "languageModel": {
+            "trigramPerplexity": 100,
+            "fourgramPerplexity": 100,
+            "fivegramPerplexity": 100,
+            "avgPerplexity": 100
+          },
+          "characterAnalysis": {
+            "charEntropy": 3.0958,
+            "repeatedSubstringRatio": 0,
+            "charBigramKL": 5.436947
+          },
+          "aiDetectionV2": {
+            "posTransitionProbability": null,
+            "paragraphLengthVariance": 0,
+            "particlePatternDiversity": 0,
+            "semanticSimilarityVariance": 0
+          }
+        }
+      }
+    },
+    "timestamp": 1759507566632,
+    "expiresAt": 1759593966632
+  },
+  "4c250c061be0f39da83cbcabc54fc30ed81fb202fb60dd089b1cf2bbc1751fac-lite": {
+    "result": {
+      "id": "ef979639-a699-498e-9ccc-9fb9f0aa08a0",
+      "textHash": "4c250c061be0f39da83cbcabc54fc30ed81fb202fb60dd089b1cf2bbc1751fac",
+      "aiProbability": 0.64,
+      "confidence": 0.95,
+      "mode": "lite",
+      "analyzedAt": "2025-10-04T13:47:47.787Z",
+      "processingTimeMs": 296,
+      "modelInfo": {
+        "name": "TruthLens-Korean-Hybrid",
+        "version": "1.0.0",
+        "type": "hybrid"
+      },
+      "textMetrics": {
+        "characterCount": 884,
+        "wordCount": 188,
+        "sentenceCount": 1,
+        "avgSentenceLength": 884,
+        "vocabularyDiversity": 0.7377799999999999,
+        "syntaxComplexity": 0,
+        "posTagging": [],
+        "wordFrequency": [],
+        "koreanSpecific": {
+          "particlePattern": 0.2606,
+          "endingComplexity": 0,
+          "hanjaRatio": 0,
+          "loanwordRatio": 0.2074468085106383
+        },
+        "advancedLinguistics": {
+          "vocabularyDiversity": {
+            "ttr": 0.7588,
+            "mattr": 0.8509,
+            "hapaxRatio": 0.8278,
+            "dislegomenaRatio": 0.1126,
+            "yulesK": 60.6,
+            "brunetsW": 9.3304,
+            "honoresR": 1423.47,
+            "guiraudsR": 10.7041,
+            "herdanC": 0.9479,
+            "maasA2": 0.009851
+          },
+          "sentenceRhythm": {
+            "meanLength": 884,
+            "stdDevLength": 0,
+            "coefficientVariation": 0,
+            "fanoFactor": 0,
+            "allanFactor": 0,
+            "lag1Correlation": 0
+          },
+          "punctuationPattern": {
+            "periodFreq": 0,
+            "commaFreq": 0.021493,
+            "quotationFreq": 0.002262,
+            "ellipsisFreq": 0,
+            "punctuationBigramEntropy": 3.3105
+          },
+          "functionalWords": {
+            "conjunctionFreq": 0,
+            "interjectionFreq": 0,
+            "styleProfile": 0
+          },
+          "sentenceCoherence": {
+            "meanCosineSimilarity": 0,
+            "similarityVariance": 0
+          },
+          "topicDrift": {
+            "jsDivergence": 0,
+            "topicConsistency": 1
+          },
+          "languageModel": {
+            "trigramPerplexity": 99.04,
+            "fourgramPerplexity": 98.5,
+            "fivegramPerplexity": 98,
+            "avgPerplexity": 98.51
+          },
+          "characterAnalysis": {
+            "charEntropy": 6.3095,
+            "repeatedSubstringRatio": 0.080108,
+            "charBigramKL": 1.662447
+          },
+          "aiDetectionV2": {
+            "posTransitionProbability": 0.751,
+            "paragraphLengthVariance": 0,
+            "particlePatternDiversity": 0.0371,
+            "semanticSimilarityVariance": 0
+          }
+        }
+      }
+    },
+    "timestamp": 1759585667787,
+    "expiresAt": 1759672067787
+  },
+  "7e342da0cb4dc8c150fc57db955f6811197d632d84df5878db8fa452e5f7508c-lite": {
+    "result": {
+      "id": "873e2941-307c-4acf-b54e-e69ff1456612",
+      "textHash": "7e342da0cb4dc8c150fc57db955f6811197d632d84df5878db8fa452e5f7508c",
+      "aiProbability": 0.72,
+      "confidence": 0.95,
+      "mode": "lite",
+      "analyzedAt": "2025-10-04T13:26:52.389Z",
+      "processingTimeMs": 533,
+      "modelInfo": {
+        "name": "TruthLens-Korean-Hybrid",
+        "version": "1.0.0",
+        "type": "hybrid"
+      },
+      "textMetrics": {
+        "characterCount": 114,
+        "wordCount": 27,
+        "sentenceCount": 3,
+        "avgSentenceLength": 38,
+        "vocabularyDiversity": 0.6346032140248357,
+        "syntaxComplexity": 0.8992592592592593,
+        "posTagging": [],
+        "wordFrequency": [],
+        "koreanSpecific": {
+          "particlePattern": 0.5556,
+          "endingComplexity": 0,
+          "hanjaRatio": 0,
+          "loanwordRatio": 0.037037037037037035
+        },
+        "advancedLinguistics": {
+          "vocabularyDiversity": {
+            "ttr": 0.963,
+            "mattr": 0.963,
+            "hapaxRatio": 0.9615,
+            "dislegomenaRatio": 0.0385,
+            "yulesK": 27.43,
+            "brunetsW": 6.5658,
+            "honoresR": 4449.38,
+            "guiraudsR": 5.0037,
+            "herdanC": 0.9885,
+            "maasA2": 0.003474
+          },
+          "sentenceRhythm": {
+            "meanLength": 36.33,
+            "stdDevLength": 5.79,
+            "coefficientVariation": 0.1594,
+            "fanoFactor": 0.9235,
+            "allanFactor": 2.4839,
+            "lag1Correlation": -1
+          },
+          "punctuationPattern": {
+            "periodFreq": 0.026316,
+            "commaFreq": 0.008772,
+            "quotationFreq": 0,
+            "ellipsisFreq": 0,
+            "punctuationBigramEntropy": 1.585
+          },
+          "functionalWords": {
+            "conjunctionFreq": 0,
+            "interjectionFreq": 0,
+            "styleProfile": 0
+          },
+          "sentenceCoherence": {
+            "meanCosineSimilarity": 0,
+            "similarityVariance": 0
+          },
+          "topicDrift": {
+            "jsDivergence": 0,
+            "topicConsistency": 1
+          },
+          "languageModel": {
+            "trigramPerplexity": 13,
+            "fourgramPerplexity": 12.5,
+            "fivegramPerplexity": 12,
+            "avgPerplexity": 12.5
+          },
+          "characterAnalysis": {
+            "charEntropy": 5.1816,
+            "repeatedSubstringRatio": 0.024194,
+            "charBigramKL": 3.1205
+          },
+          "aiDetectionV2": {
+            "posTransitionProbability": 0.6893,
+            "paragraphLengthVariance": 0,
+            "particlePatternDiversity": 0.0522,
+            "semanticSimilarityVariance": 0.9998
+          }
+        }
+      }
+    },
+    "timestamp": 1759584412389,
+    "expiresAt": 1759670812389
+  },
+  "bc19d3b3c9e45818c670965f21e9a65e2cb6ef2b91265dbb4baa82124977a58d-lite": {
+    "result": {
+      "id": "09da843b-621b-40c5-b005-ffbdae815fa3",
+      "textHash": "bc19d3b3c9e45818c670965f21e9a65e2cb6ef2b91265dbb4baa82124977a58d",
+      "aiProbability": 0.685,
+      "confidence": 0.95,
+      "mode": "lite",
+      "analyzedAt": "2025-10-04T13:27:47.116Z",
+      "processingTimeMs": 391,
+      "modelInfo": {
+        "name": "TruthLens-Korean-Hybrid",
+        "version": "1.0.0",
+        "type": "hybrid"
+      },
+      "textMetrics": {
+        "characterCount": 3,
+        "wordCount": 1,
+        "sentenceCount": 1,
+        "avgSentenceLength": 3,
+        "vocabularyDiversity": 1,
+        "syntaxComplexity": 0.52,
+        "koreanSpecific": {
+          "particlePattern": 0,
+          "endingComplexity": 0,
+          "hanjaRatio": 0,
+          "loanwordRatio": 0
+        },
+        "advancedLinguistics": {
+          "vocabularyDiversity": {
+            "ttr": 1,
+            "mattr": 1,
+            "hapaxRatio": 1,
+            "dislegomenaRatio": 0,
+            "yulesK": 0,
+            "brunetsW": 1,
+            "honoresR": 0,
+            "guiraudsR": 1,
+            "herdanC": null,
+            "maasA2": null
+          },
+          "sentenceRhythm": {
+            "meanLength": 3,
+            "stdDevLength": 0,
+            "coefficientVariation": 0,
+            "fanoFactor": 0,
+            "allanFactor": 0,
+            "lag1Correlation": 0
+          },
+          "punctuationPattern": {
+            "periodFreq": 0,
+            "commaFreq": 0,
+            "quotationFreq": 0,
+            "ellipsisFreq": 0,
+            "punctuationBigramEntropy": 0
+          },
+          "functionalWords": {
+            "conjunctionFreq": 0,
+            "interjectionFreq": 0,
+            "styleProfile": 0
+          },
+          "sentenceCoherence": {
+            "meanCosineSimilarity": 0,
+            "similarityVariance": 0
+          },
+          "topicDrift": {
+            "jsDivergence": 0,
+            "topicConsistency": 1
+          },
+          "languageModel": {
+            "trigramPerplexity": 100,
+            "fourgramPerplexity": 100,
+            "fivegramPerplexity": 100,
+            "avgPerplexity": 100
+          },
+          "characterAnalysis": {
+            "charEntropy": 1.585,
+            "repeatedSubstringRatio": 0,
+            "charBigramKL": 6.907755
+          },
+          "aiDetectionV2": {
+            "posTransitionProbability": 0,
+            "paragraphLengthVariance": 0,
+            "particlePatternDiversity": 0,
+            "semanticSimilarityVariance": 0
+          }
+        },
+        "readabilityScore": 0.6,
+        "grammarScore": 0.65,
+        "structuralScore": 0.796
+      }
+    },
+    "timestamp": 1759584467117,
+    "expiresAt": 1759670867117
+  },
+  "64761d4c00cacfedc1b71ab9317ab9aad3640a4468b2f2fd282982352ff499a7-lite": {
+    "result": {
+      "id": "aa101202-bfe2-4366-aead-36065de1860c",
+      "textHash": "64761d4c00cacfedc1b71ab9317ab9aad3640a4468b2f2fd282982352ff499a7",
+      "aiProbability": 0.7,
+      "confidence": 0.95,
+      "mode": "lite",
+      "analyzedAt": "2025-10-04T13:29:25.376Z",
+      "processingTimeMs": 522,
+      "modelInfo": {
+        "name": "TruthLens-Korean-Hybrid",
+        "version": "1.0.0",
+        "type": "hybrid"
+      },
+      "textMetrics": {
+        "characterCount": 96,
+        "wordCount": 23,
+        "sentenceCount": 2,
+        "avgSentenceLength": 48,
+        "vocabularyDiversity": 0.6265436396559529,
+        "syntaxComplexity": 1,
+        "posTagging": [],
+        "wordFrequency": [],
+        "koreanSpecific": {
+          "particlePattern": 0.6522,
+          "endingComplexity": 0,
+          "hanjaRatio": 0,
+          "loanwordRatio": 0
+        },
+        "advancedLinguistics": {
+          "vocabularyDiversity": {
+            "ttr": 0.9565,
+            "mattr": 0.9565,
+            "hapaxRatio": 0.9545,
+            "dislegomenaRatio": 0.0455,
+            "yulesK": 37.81,
+            "brunetsW": 6.3123,
+            "honoresR": 3605.82,
+            "guiraudsR": 4.5873,
+            "herdanC": 0.9858,
+            "maasA2": 0.004521
+          },
+          "sentenceRhythm": {
+            "meanLength": 46.5,
+            "stdDevLength": 11.5,
+            "coefficientVariation": 0.2473,
+            "fanoFactor": 2.8441,
+            "allanFactor": 0,
+            "lag1Correlation": 0
+          },
+          "punctuationPattern": {
+            "periodFreq": 0.020833,
+            "commaFreq": 0.010417,
+            "quotationFreq": 0,
+            "ellipsisFreq": 0,
+            "punctuationBigramEntropy": 1
+          },
+          "functionalWords": {
+            "conjunctionFreq": 0,
+            "interjectionFreq": 0,
+            "styleProfile": 0
+          },
+          "sentenceCoherence": {
+            "meanCosineSimilarity": 0,
+            "similarityVariance": 0
+          },
+          "topicDrift": {
+            "jsDivergence": 0,
+            "topicConsistency": 1
+          },
+          "languageModel": {
+            "trigramPerplexity": 11,
+            "fourgramPerplexity": 10.5,
+            "fivegramPerplexity": 10,
+            "avgPerplexity": 10.5
+          },
+          "characterAnalysis": {
+            "charEntropy": 5.2218,
+            "repeatedSubstringRatio": 0.049724,
+            "charBigramKL": 3.236729
+          },
+          "aiDetectionV2": {
+            "posTransitionProbability": 0.6523,
+            "paragraphLengthVariance": 0,
+            "particlePatternDiversity": 0.0437,
+            "semanticSimilarityVariance": 0
+          }
+        }
+      }
+    },
+    "timestamp": 1759584565376,
+    "expiresAt": 1759670965376
+  },
+  "253f9921cd5500d79eba2d5d0ce948b5f2d026ffc25e2cb0c2f8319b2a86d34a-lite": {
+    "result": {
+      "id": "17de136f-4e87-4105-b27a-03033aa8f627",
+      "textHash": "253f9921cd5500d79eba2d5d0ce948b5f2d026ffc25e2cb0c2f8319b2a86d34a",
+      "aiProbability": 0.72,
+      "confidence": 0.95,
+      "mode": "lite",
+      "analyzedAt": "2025-10-04T13:47:21.639Z",
+      "processingTimeMs": 469,
+      "modelInfo": {
+        "name": "TruthLens-Korean-Hybrid",
+        "version": "1.0.0",
+        "type": "hybrid"
+      },
+      "textMetrics": {
+        "characterCount": 31,
+        "wordCount": 8,
+        "sentenceCount": 2,
+        "avgSentenceLength": 15.5,
+        "vocabularyDiversity": 0.6167895362663496,
+        "syntaxComplexity": 0.97,
+        "posTagging": [],
+        "wordFrequency": [],
+        "koreanSpecific": {
+          "particlePattern": 0.5,
+          "endingComplexity": 0,
+          "hanjaRatio": 0,
+          "loanwordRatio": 0
+        },
+        "advancedLinguistics": {
+          "vocabularyDiversity": {
+            "ttr": 1,
+            "mattr": 1,
+            "hapaxRatio": 1,
+            "dislegomenaRatio": 0,
+            "yulesK": 0,
+            "brunetsW": 4.2809,
+            "honoresR": 0,
+            "guiraudsR": 2.8284,
+            "herdanC": 1,
+            "maasA2": 0
+          },
+          "sentenceRhythm": {
+            "meanLength": 14,
+            "stdDevLength": 1,
+            "coefficientVariation": 0.0714,
+            "fanoFactor": 0.0714,
+            "allanFactor": 0,
+            "lag1Correlation": 0
+          },
+          "punctuationPattern": {
+            "periodFreq": 0.064516,
+            "commaFreq": 0,
+            "quotationFreq": 0,
+            "ellipsisFreq": 0,
+            "punctuationBigramEntropy": 0
+          },
+          "functionalWords": {
+            "conjunctionFreq": 0,
+            "interjectionFreq": 0,
+            "styleProfile": 0
+          },
+          "sentenceCoherence": {
+            "meanCosineSimilarity": 0,
+            "similarityVariance": 0
+          },
+          "topicDrift": {
+            "jsDivergence": 0,
+            "topicConsistency": 1
+          },
+          "languageModel": {
+            "trigramPerplexity": 3.5,
+            "fourgramPerplexity": 3,
+            "fivegramPerplexity": 2.5,
+            "avgPerplexity": 3
+          },
+          "characterAnalysis": {
+            "charEntropy": 4.0622,
+            "repeatedSubstringRatio": 0.009804,
+            "charBigramKL": 4.338335
+          },
+          "aiDetectionV2": {
+            "posTransitionProbability": 0.5089,
+            "paragraphLengthVariance": 0,
+            "particlePatternDiversity": 0,
+            "semanticSimilarityVariance": 0
+          }
+        }
+      }
+    },
+    "timestamp": 1759585641639,
+    "expiresAt": 1759672041639
+  },
+  "3d083bb2b3566436b14325f871082f2d487c934d26afafce001b39aed61b0593-lite": {
+    "result": {
+      "id": "7af6aada-6f5c-46c0-86b5-507676783d8a",
+      "textHash": "3d083bb2b3566436b14325f871082f2d487c934d26afafce001b39aed61b0593",
+      "aiProbability": 0.6,
+      "confidence": 0.95,
+      "mode": "lite",
+      "analyzedAt": "2025-10-04T13:48:03.523Z",
+      "processingTimeMs": 562,
+      "modelInfo": {
+        "name": "TruthLens-Korean-Hybrid",
+        "version": "1.0.0",
+        "type": "hybrid"
+      },
+      "textMetrics": {
+        "characterCount": 1188,
+        "wordCount": 257,
+        "sentenceCount": 32,
+        "avgSentenceLength": 37.125,
+        "vocabularyDiversity": 0.6534796966045617,
+        "syntaxComplexity": 0.9,
+        "posTagging": [],
+        "wordFrequency": [],
+        "koreanSpecific": {
+          "particlePattern": 0.1479,
+          "endingComplexity": 0,
+          "hanjaRatio": 0,
+          "loanwordRatio": 0.22957198443579765
+        },
+        "advancedLinguistics": {
+          "vocabularyDiversity": {
+            "ttr": 0.6627,
+            "mattr": 0.8622,
+            "hapaxRatio": 0.7692,
+            "dislegomenaRatio": 0.1065,
+            "yulesK": 58.13,
+            "brunetsW": 9.905,
+            "honoresR": 1130.42,
+            "guiraudsR": 10.5832,
+            "herdanC": 0.9258,
+            "maasA2": 0.013397
+          },
+          "sentenceRhythm": {
+            "meanLength": 35.19,
+            "stdDevLength": 17.17,
+            "coefficientVariation": 0.488,
+            "fanoFactor": 8.3809,
+            "allanFactor": 12.7409,
+            "lag1Correlation": 0.1911
+          },
+          "punctuationPattern": {
+            "periodFreq": 0.026094,
+            "commaFreq": 0.021044,
+            "quotationFreq": 0.001684,
+            "ellipsisFreq": 0,
+            "punctuationBigramEntropy": 3.5241
+          },
+          "functionalWords": {
+            "conjunctionFreq": 0,
+            "interjectionFreq": 0,
+            "styleProfile": 0
+          },
+          "sentenceCoherence": {
+            "meanCosineSimilarity": 0.0222,
+            "similarityVariance": 0.002918
+          },
+          "topicDrift": {
+            "jsDivergence": 0.566111,
+            "topicConsistency": 0.433889
+          },
+          "languageModel": {
+            "trigramPerplexity": 131.75,
+            "fourgramPerplexity": 134.11,
+            "fivegramPerplexity": 134.5,
+            "avgPerplexity": 133.46
+          },
+          "characterAnalysis": {
+            "charEntropy": 6.3098,
+            "repeatedSubstringRatio": 0.145137,
+            "charBigramKL": 1.529857
+          },
+          "aiDetectionV2": {
+            "posTransitionProbability": 0.7062,
+            "paragraphLengthVariance": 0,
+            "particlePatternDiversity": 0.1159,
+            "semanticSimilarityVariance": 0.9896
+          }
+        }
+      }
+    },
+    "timestamp": 1759585683524,
+    "expiresAt": 1759672083524
+  },
+  "8fc75d58bb87dcdc6deff8204928a3a931f9a0202892d10ae423156bd92800e2-pro": {
+    "result": {
+      "id": "a38356d9-0834-4c2f-a833-74ebe233c679",
+      "textHash": "8fc75d58bb87dcdc6deff8204928a3a931f9a0202892d10ae423156bd92800e2",
+      "aiProbability": 0.78,
+      "confidence": 0.95,
+      "mode": "pro",
+      "analyzedAt": "2025-10-04T14:06:34.397Z",
+      "processingTimeMs": 678,
+      "modelInfo": {
+        "name": "TruthLens-Korean-Hybrid",
+        "version": "1.0.0",
+        "type": "hybrid"
+      },
+      "textMetrics": {
+        "characterCount": 172,
+        "wordCount": 40,
+        "sentenceCount": 4,
+        "avgSentenceLength": 43,
+        "vocabularyDiversity": 0.5186224489795919,
+        "syntaxComplexity": 0.9,
+        "posTagging": [],
+        "wordFrequency": [],
+        "koreanSpecific": {
+          "particlePattern": 0.625,
+          "endingComplexity": 0,
+          "hanjaRatio": 0,
+          "loanwordRatio": 0.025
+        },
+        "advancedLinguistics": {
+          "vocabularyDiversity": {
+            "ttr": 0.9459,
+            "mattr": 0.9459,
+            "hapaxRatio": 0.9714,
+            "dislegomenaRatio": 0,
+            "yulesK": 43.83,
+            "brunetsW": 7.0923,
+            "honoresR": 4453.47,
+            "guiraudsR": 5.754,
+            "herdanC": 0.9846,
+            "maasA2": 0.004262
+          },
+          "sentenceRhythm": {
+            "meanLength": 41.25,
+            "stdDevLength": 27.43,
+            "coefficientVariation": 0.6649,
+            "fanoFactor": 18.2348,
+            "allanFactor": 29.2256,
+            "lag1Correlation": -0.5138
+          },
+          "punctuationPattern": {
+            "periodFreq": 0.023256,
+            "commaFreq": 0.017442,
+            "quotationFreq": 0,
+            "ellipsisFreq": 0,
+            "punctuationBigramEntropy": 1.9183
+          },
+          "functionalWords": {
+            "conjunctionFreq": 0,
+            "interjectionFreq": 0,
+            "styleProfile": 0
+          },
+          "sentenceCoherence": {
+            "meanCosineSimilarity": 0.015,
+            "similarityVariance": 0.000451
+          },
+          "topicDrift": {
+            "jsDivergence": 1,
+            "topicConsistency": 0
+          },
+          "languageModel": {
+            "trigramPerplexity": 19.5,
+            "fourgramPerplexity": 19,
+            "fivegramPerplexity": 18.5,
+            "avgPerplexity": 19
+          },
+          "characterAnalysis": {
+            "charEntropy": 5.4216,
+            "repeatedSubstringRatio": 0.026276,
+            "charBigramKL": 2.784082
+          },
+          "aiDetectionV2": {
+            "posTransitionProbability": 0.5555,
+            "paragraphLengthVariance": 0,
+            "particlePatternDiversity": 0.0586,
+            "semanticSimilarityVariance": 0.9989
+          }
+        }
+      },
+      "suggestions": [
+        {
+          "id": "c1b06f18-75c8-45db-9605-e4adc4bf48cc",
+          "type": "style",
+          "priority": 1,
+          "content": "문장에 개인적인 경험이나 감정 표현을 추가하여 자연스러움을 높여보세요.",
+          "before": "1. 서론2008년에 미국에서 시작된 금융위기는 전 세계로 퍼져나가 많은 나라들이 큰 경제...",
+          "after": "",
+          "confidence": 0.85
+        },
+        {
+          "id": "2d0ae99c-0f6a-4393-a9b7-669d649ef55e",
+          "type": "vocabulary",
+          "priority": 2,
+          "content": "어휘를 더 다양하게 사용하여 표현력을 향상시키세요.",
+          "before": "1. 서론2008년에 미국에서 시작된 금융위기는 전 세계로 퍼져나가 많은 나라들이 큰 경제...",
+          "after": "",
+          "confidence": 0.75
+        },
+        {
+          "id": "bfe35e63-9988-43f9-90a0-16910fe3f570",
+          "type": "structure",
+          "priority": 2,
+          "content": "문장이 너무 길어 읽기 어려울 수 있습니다.",
+          "before": "1. 서론2008년에 미국에서 시작된 금융위기는 전 세계로 퍼져나가 많은 나라들이 큰 경제...",
+          "after": "",
+          "confidence": 0.9
+        }
+      ]
+    },
+    "timestamp": 1759586794398,
+    "expiresAt": 1759673194398
+  },
+  "8fc75d58bb87dcdc6deff8204928a3a931f9a0202892d10ae423156bd92800e2-lite": {
+    "result": {
+      "id": "ad01d6aa-8d41-4111-96e2-ca7d1f09d42a",
+      "textHash": "8fc75d58bb87dcdc6deff8204928a3a931f9a0202892d10ae423156bd92800e2",
+      "aiProbability": 0.66,
+      "confidence": 0.95,
+      "mode": "lite",
+      "analyzedAt": "2025-10-04T14:06:47.104Z",
+      "processingTimeMs": 452,
+      "modelInfo": {
+        "name": "TruthLens-Korean-Hybrid",
+        "version": "1.0.0",
+        "type": "hybrid"
+      },
+      "textMetrics": {
+        "characterCount": 172,
+        "wordCount": 40,
+        "sentenceCount": 4,
+        "avgSentenceLength": 43,
+        "vocabularyDiversity": 0.5186224489795919,
+        "syntaxComplexity": 0.9,
+        "posTagging": [],
+        "wordFrequency": [],
+        "koreanSpecific": {
+          "particlePattern": 0.625,
+          "endingComplexity": 0,
+          "hanjaRatio": 0,
+          "loanwordRatio": 0.025
+        },
+        "advancedLinguistics": {
+          "vocabularyDiversity": {
+            "ttr": 0.9459,
+            "mattr": 0.9459,
+            "hapaxRatio": 0.9714,
+            "dislegomenaRatio": 0,
+            "yulesK": 43.83,
+            "brunetsW": 7.0923,
+            "honoresR": 4453.47,
+            "guiraudsR": 5.754,
+            "herdanC": 0.9846,
+            "maasA2": 0.004262
+          },
+          "sentenceRhythm": {
+            "meanLength": 41.25,
+            "stdDevLength": 27.43,
+            "coefficientVariation": 0.6649,
+            "fanoFactor": 18.2348,
+            "allanFactor": 29.2256,
+            "lag1Correlation": -0.5138
+          },
+          "punctuationPattern": {
+            "periodFreq": 0.023256,
+            "commaFreq": 0.017442,
+            "quotationFreq": 0,
+            "ellipsisFreq": 0,
+            "punctuationBigramEntropy": 1.9183
+          },
+          "functionalWords": {
+            "conjunctionFreq": 0,
+            "interjectionFreq": 0,
+            "styleProfile": 0
+          },
+          "sentenceCoherence": {
+            "meanCosineSimilarity": 0.015,
+            "similarityVariance": 0.000451
+          },
+          "topicDrift": {
+            "jsDivergence": 1,
+            "topicConsistency": 0
+          },
+          "languageModel": {
+            "trigramPerplexity": 19.5,
+            "fourgramPerplexity": 19,
+            "fivegramPerplexity": 18.5,
+            "avgPerplexity": 19
+          },
+          "characterAnalysis": {
+            "charEntropy": 5.4216,
+            "repeatedSubstringRatio": 0.026276,
+            "charBigramKL": 2.784082
+          },
+          "aiDetectionV2": {
+            "posTransitionProbability": 0.5555,
+            "paragraphLengthVariance": 0,
+            "particlePatternDiversity": 0.0586,
+            "semanticSimilarityVariance": 0.9989
+          }
+        }
+      }
+    },
+    "timestamp": 1759586807105,
+    "expiresAt": 1759673207105
+  },
+  "dca9672adaa3bdb6cfea1336e33106cb047adae6d0f31acb6fe7b2ab59ee661b-pro": {
+    "result": {
+      "id": "a1215fa3-1a44-4323-8696-c511b0d92b9c",
+      "textHash": "dca9672adaa3bdb6cfea1336e33106cb047adae6d0f31acb6fe7b2ab59ee661b",
+      "aiProbability": 0.75,
+      "confidence": 0.95,
+      "mode": "pro",
+      "analyzedAt": "2025-10-04T14:07:21.486Z",
+      "processingTimeMs": 695,
+      "modelInfo": {
+        "name": "TruthLens-Korean-Hybrid",
+        "version": "1.0.0",
+        "type": "hybrid"
+      },
+      "textMetrics": {
+        "characterCount": 904,
+        "wordCount": 190,
+        "sentenceCount": 26,
+        "avgSentenceLength": 34.76923076923077,
+        "vocabularyDiversity": 0.5666816514984121,
+        "syntaxComplexity": 0.8968421052631579,
+        "posTagging": [],
+        "wordFrequency": [],
+        "koreanSpecific": {
+          "particlePattern": 0.6947,
+          "endingComplexity": 0.0053,
+          "hanjaRatio": 0,
+          "loanwordRatio": 0.02631578947368421
+        },
+        "advancedLinguistics": {
+          "vocabularyDiversity": {
+            "ttr": 0.8278,
+            "mattr": 0.9295,
+            "hapaxRatio": 0.8389,
+            "dislegomenaRatio": 0.1342,
+            "yulesK": 25.93,
+            "brunetsW": 8.9887,
+            "honoresR": 1699.51,
+            "guiraudsR": 11.1058,
+            "herdanC": 0.9636,
+            "maasA2": 0.007009
+          },
+          "sentenceRhythm": {
+            "meanLength": 33.38,
+            "stdDevLength": 23.87,
+            "coefficientVariation": 0.715,
+            "fanoFactor": 17.067,
+            "allanFactor": 36.6229,
+            "lag1Correlation": -0.0771
+          },
+          "punctuationPattern": {
+            "periodFreq": 0.026549,
+            "commaFreq": 0.011062,
+            "quotationFreq": 0,
+            "ellipsisFreq": 0,
+            "punctuationBigramEntropy": 3.5677
+          },
+          "functionalWords": {
+            "conjunctionFreq": 0.004695,
+            "interjectionFreq": 0,
+            "styleProfile": 0.004695
+          },
+          "sentenceCoherence": {
+            "meanCosineSimilarity": 0.019,
+            "similarityVariance": 0.002358
+          },
+          "topicDrift": {
+            "jsDivergence": 0.881945,
+            "topicConsistency": 0.118055
+          },
+          "languageModel": {
+            "trigramPerplexity": 106.01,
+            "fourgramPerplexity": 105.5,
+            "fivegramPerplexity": 105,
+            "avgPerplexity": 105.5
+          },
+          "characterAnalysis": {
+            "charEntropy": 6.2528,
+            "repeatedSubstringRatio": 0.086533,
+            "charBigramKL": 1.686965
+          },
+          "aiDetectionV2": {
+            "posTransitionProbability": 0.6751,
+            "paragraphLengthVariance": 0,
+            "particlePatternDiversity": 0.1267,
+            "semanticSimilarityVariance": 0.9936
+          }
+        }
+      },
+      "suggestions": [
+        {
+          "id": "c4e20dde-d898-46fe-a24c-d5bb82426644",
+          "type": "style",
+          "priority": 1,
+          "content": "문장에 개인적인 경험이나 감정 표현을 추가하여 자연스러움을 높여보세요.",
+          "before": "1. 서론2008년에 미국에서 시작된 금융위기는 전 세계로 퍼져나가 많은 나라들이 큰 경제...",
+          "after": "",
+          "confidence": 0.85
+        },
+        {
+          "id": "64cfc797-c578-4ed6-9f38-9bb11b9cded0",
+          "type": "vocabulary",
+          "priority": 2,
+          "content": "어휘를 더 다양하게 사용하여 표현력을 향상시키세요.",
+          "before": "1. 서론2008년에 미국에서 시작된 금융위기는 전 세계로 퍼져나가 많은 나라들이 큰 경제...",
+          "after": "",
+          "confidence": 0.75
+        },
+        {
+          "id": "96c0ebff-dcdc-4cf5-ad2a-5d2d8b59efcf",
+          "type": "structure",
+          "priority": 2,
+          "content": "문장이 너무 길어 읽기 어려울 수 있습니다.",
+          "before": "1. 서론2008년에 미국에서 시작된 금융위기는 전 세계로 퍼져나가 많은 나라들이 큰 경제...",
+          "after": "",
+          "confidence": 0.9
+        }
+      ]
+    },
+    "timestamp": 1759586841486,
+    "expiresAt": 1759673241486
+  },
+  "bc089be1fe2c9b0737042e147f4fa6e01fe11c362ace2d305027abd0fb35441d-pro": {
+    "result": {
+      "id": "410d78a6-68c3-408f-8647-1a29e3bd728b",
+      "textHash": "bc089be1fe2c9b0737042e147f4fa6e01fe11c362ace2d305027abd0fb35441d",
+      "aiProbability": 0.86,
+      "confidence": 0.95,
+      "mode": "pro",
+      "analyzedAt": "2025-10-04T14:13:55.486Z",
+      "processingTimeMs": 638,
+      "modelInfo": {
+        "name": "TruthLens-Korean-Hybrid",
+        "version": "1.0.0",
+        "type": "hybrid"
+      },
+      "textMetrics": {
+        "characterCount": 143,
+        "wordCount": 30,
+        "sentenceCount": 6,
+        "avgSentenceLength": 23.833333333333332,
+        "vocabularyDiversity": 0.6316646124763705,
+        "syntaxComplexity": 1,
+        "posTagging": [],
+        "wordFrequency": [],
+        "koreanSpecific": {
+          "particlePattern": 0.5667,
+          "endingComplexity": 0,
+          "hanjaRatio": 0,
+          "loanwordRatio": 0.03333333333333333
+        },
+        "advancedLinguistics": {
+          "vocabularyDiversity": {
+            "ttr": 0.9286,
+            "mattr": 0.9286,
+            "hapaxRatio": 0.9231,
+            "dislegomenaRatio": 0.0769,
+            "yulesK": 51.02,
+            "brunetsW": 6.7036,
+            "honoresR": 2332.54,
+            "guiraudsR": 4.9135,
+            "herdanC": 0.9778,
+            "maasA2": 0.006674
+          },
+          "sentenceRhythm": {
+            "meanLength": 23,
+            "stdDevLength": 7.07,
+            "coefficientVariation": 0.3074,
+            "fanoFactor": 2.1739,
+            "allanFactor": 6.0243,
+            "lag1Correlation": -0.4146
+          },
+          "punctuationPattern": {
+            "periodFreq": 0.027972,
+            "commaFreq": 0,
+            "quotationFreq": 0,
+            "ellipsisFreq": 0,
+            "punctuationBigramEntropy": 2.914
+          },
+          "functionalWords": {
+            "conjunctionFreq": 0,
+            "interjectionFreq": 0,
+            "styleProfile": 0
+          },
+          "sentenceCoherence": {
+            "meanCosineSimilarity": 0.0115,
+            "similarityVariance": 0.000533
+          },
+          "topicDrift": {
+            "jsDivergence": 0.836187,
+            "topicConsistency": 0.163813
+          },
+          "languageModel": {
+            "trigramPerplexity": 18,
+            "fourgramPerplexity": 17.5,
+            "fivegramPerplexity": 17,
+            "avgPerplexity": 17.5
+          },
+          "characterAnalysis": {
+            "charEntropy": 5.7,
+            "repeatedSubstringRatio": 0.018182,
+            "charBigramKL": 2.804962
+          },
+          "aiDetectionV2": {
+            "posTransitionProbability": 0.5411,
+            "paragraphLengthVariance": 0,
+            "particlePatternDiversity": 0.027,
+            "semanticSimilarityVariance": 0.9966
+          }
+        }
+      },
+      "suggestions": [
+        {
+          "id": "10e8b681-24c1-4a38-941f-7ad197a50a05",
+          "type": "style",
+          "priority": 1,
+          "content": "문장에 개인적인 경험이나 감정 표현을 추가하여 자연스러움을 높여보세요.",
+          "before": "목차서론2008 글로벌 금융위기는 왜 일어났을까?각국의 대응 방법3.1 미국: 돈을 많이 ...",
+          "after": "",
+          "confidence": 0.85
+        },
+        {
+          "id": "7f59d6bf-5b97-486e-9c5a-900e4df369ef",
+          "type": "vocabulary",
+          "priority": 2,
+          "content": "어휘를 더 다양하게 사용하여 표현력을 향상시키세요.",
+          "before": "목차서론2008 글로벌 금융위기는 왜 일어났을까?각국의 대응 방법3.1 미국: 돈을 많이 ...",
+          "after": "",
+          "confidence": 0.75
+        }
+      ]
+    },
+    "timestamp": 1759587235487,
+    "expiresAt": 1759673635487
+  },
+  "2da07a1f062c12d60bd4134de4b8c9a0fd1c1bcffc6b447ed5201b48813bec8d-pro": {
+    "result": {
+      "id": "0d6aa171-8667-4ff7-9217-47f26f929cb3",
+      "textHash": "2da07a1f062c12d60bd4134de4b8c9a0fd1c1bcffc6b447ed5201b48813bec8d",
+      "aiProbability": 0.95,
+      "confidence": 0.95,
+      "mode": "pro",
+      "analyzedAt": "2025-10-04T14:15:49.331Z",
+      "processingTimeMs": 670,
+      "modelInfo": {
+        "name": "TruthLens-Korean-Hybrid",
+        "version": "1.0.0",
+        "type": "hybrid"
+      },
+      "textMetrics": {
+        "characterCount": 428,
+        "wordCount": 95,
+        "sentenceCount": 10,
+        "avgSentenceLength": 42.8,
+        "vocabularyDiversity": 0.6077476275726289,
+        "syntaxComplexity": 0.8968421052631579,
+        "posTagging": [],
+        "wordFrequency": [],
+        "koreanSpecific": {
+          "particlePattern": 0.7263,
+          "endingComplexity": 0.0105,
+          "hanjaRatio": 0,
+          "loanwordRatio": 0
+        },
+        "advancedLinguistics": {
+          "vocabularyDiversity": {
+            "ttr": 0.9043,
+            "mattr": 0.9458,
+            "hapaxRatio": 0.9059,
+            "dislegomenaRatio": 0.0824,
+            "yulesK": 22.63,
+            "brunetsW": 8.2977,
+            "honoresR": 2512.17,
+            "guiraudsR": 8.7671,
+            "herdanC": 0.9778,
+            "maasA2": 0.004876
+          },
+          "sentenceRhythm": {
+            "meanLength": 41.3,
+            "stdDevLength": 24.63,
+            "coefficientVariation": 0.5964,
+            "fanoFactor": 14.6879,
+            "allanFactor": 23.1053,
+            "lag1Correlation": 0.0941
+          },
+          "punctuationPattern": {
+            "periodFreq": 0.021028,
+            "commaFreq": 0.009346,
+            "quotationFreq": 0,
+            "ellipsisFreq": 0,
+            "punctuationBigramEntropy": 2.1039
+          },
+          "functionalWords": {
+            "conjunctionFreq": 0.010101,
+            "interjectionFreq": 0,
+            "styleProfile": 0.010101
+          },
+          "sentenceCoherence": {
+            "meanCosineSimilarity": 0.0039,
+            "similarityVariance": 0.000119
+          },
+          "topicDrift": {
+            "jsDivergence": 0.939351,
+            "topicConsistency": 0.060649
+          },
+          "languageModel": {
+            "trigramPerplexity": 49,
+            "fourgramPerplexity": 48.5,
+            "fivegramPerplexity": 48,
+            "avgPerplexity": 48.5
+          },
+          "characterAnalysis": {
+            "charEntropy": 5.9537,
+            "repeatedSubstringRatio": 0.054438,
+            "charBigramKL": 2.142152
+          },
+          "aiDetectionV2": {
+            "posTransitionProbability": 0.7108,
+            "paragraphLengthVariance": 0,
+            "particlePatternDiversity": 0.1107,
+            "semanticSimilarityVariance": 0.9988
+          }
+        }
+      },
+      "suggestions": [
+        {
+          "id": "bcff0b3b-4136-4928-8500-6ed998731b99",
+          "type": "style",
+          "priority": 1,
+          "content": "문장에 개인적인 경험이나 감정 표현을 추가하여 자연스러움을 높여보세요.",
+          "before": "2. 2008 글로벌 금융위기는 왜 일어났을까?금융위기가 일어난 이유는 크게 세 가지로 정...",
+          "after": "",
+          "confidence": 0.85
+        },
+        {
+          "id": "f872e8cc-2de7-47da-9750-17450401766e",
+          "type": "vocabulary",
+          "priority": 2,
+          "content": "어휘를 더 다양하게 사용하여 표현력을 향상시키세요.",
+          "before": "2. 2008 글로벌 금융위기는 왜 일어났을까?금융위기가 일어난 이유는 크게 세 가지로 정...",
+          "after": "",
+          "confidence": 0.75
+        },
+        {
+          "id": "174ba86a-1bf6-4332-828a-87e369f51ed2",
+          "type": "structure",
+          "priority": 2,
+          "content": "문장이 너무 길어 읽기 어려울 수 있습니다.",
+          "before": "2. 2008 글로벌 금융위기는 왜 일어났을까?금융위기가 일어난 이유는 크게 세 가지로 정...",
+          "after": "",
+          "confidence": 0.9
+        }
+      ]
+    },
+    "timestamp": 1759587349331,
+    "expiresAt": 1759673749331
+  }
+}

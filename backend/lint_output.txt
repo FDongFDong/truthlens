@@ -1,0 +1,508 @@
+
+> truthlens-backend@1.0.0 lint
+> eslint src tests
+
+
+/Users/goodblock/Project/TruthLens/backend/src/application/controllers/TruthLensController.ts
+  121:10  error  Unexpected any value in conditional. An explicit comparison or type cast is required  @typescript-eslint/strict-boolean-expressions
+
+/Users/goodblock/Project/TruthLens/backend/src/domain/truthlens/entities/TextAnalysisResult.ts
+  51:23  error  Replace `private·readonly·_props:·Readonly<TextAnalysisResultProps>` with `⏎····private·readonly·_props:·Readonly<TextAnalysisResultProps>⏎··`  prettier/prettier
+
+/Users/goodblock/Project/TruthLens/backend/src/index.ts
+  201:58  error  Parsing error: ',' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/infrastructure/truthlens/analysis/HybridAnalysisService.ts
+  41:62  error  Parsing error: ',' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/infrastructure/truthlens/cache/InMemoryAnalysisCache.ts
+  66:72  error  Parsing error: Expression expected
+
+/Users/goodblock/Project/TruthLens/backend/src/middleware/errorHandler.ts
+  60:47  error  Parsing error: '>' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/middleware/performanceMonitoring.ts
+  31:62  error  Parsing error: ',' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/middleware/requestLogger.ts
+  85:48  error  Parsing error: ',' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/models/AnalysisResult.ts
+  213:13  warning  Parameter should be a read only type                                                                                                                                                 @typescript-eslint/prefer-readonly-parameter-types
+  295:40  error    Replace `data:·Readonly<unknown>` with `⏎··data:·Readonly<unknown>⏎`                                                                                                                 prettier/prettier
+  307:3   warning  Parameter should be a read only type                                                                                                                                                 @typescript-eslint/prefer-readonly-parameter-types
+  331:3   warning  Parameter should be a read only type                                                                                                                                                 @typescript-eslint/prefer-readonly-parameter-types
+  331:20  error    Replace `Omit<⏎····IAnalysisResult,⏎····'id'·|·'createdAt'·|·'analysisMode'·|·'suggestions'` with `⏎····Omit<IAnalysisResult,·'id'·|·'createdAt'·|·'analysisMode'·|·'suggestions'>`  prettier/prettier
+  334:3   error    Delete `>`                                                                                                                                                                           prettier/prettier
+  335:3   warning  Parameter should be a read only type                                                                                                                                                 @typescript-eslint/prefer-readonly-parameter-types
+  352:3   warning  Parameter should be a read only type                                                                                                                                                 @typescript-eslint/prefer-readonly-parameter-types
+  352:20  error    Replace `Omit<⏎····IAnalysisResult,⏎····'id'·|·'createdAt'·|·'analysisMode'·|·'suggestions'` with `⏎····Omit<IAnalysisResult,·'id'·|·'createdAt'·|·'analysisMode'·|·'suggestions'>`  prettier/prettier
+  355:3   error    Delete `>`                                                                                                                                                                           prettier/prettier
+  372:3   warning  Parameter should be a read only type                                                                                                                                                 @typescript-eslint/prefer-readonly-parameter-types
+  381:3   warning  Parameter should be a read only type                                                                                                                                                 @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/models/ImprovementSuggestion.ts
+  178:5   warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  217:5   warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  227:5   warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  279:3   warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  283:33  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  283:36  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  301:3   warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  311:23  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  325:3   warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  330:11  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  345:3   warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/models/ModelInfo.ts
+  283:57  error  Parsing error: ',' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/models/TextMetrics.ts
+  382:80  error  Parsing error: ',' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/models/UserFeedback.ts
+  107:47  error  Parsing error: ',' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/models/UserSession.ts
+  285:59  error  Parsing error: ',' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/models/index.ts
+  184:54  error  Parsing error: ',' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/routes/analysis.ts
+  41:79  error  Parsing error: ',' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/routes/health.ts
+   43:27  error    Missing return type on function                                      @typescript-eslint/explicit-function-return-type
+   55:23  error    Missing return type on function                                      @typescript-eslint/explicit-function-return-type
+   82:69  error    Missing return type on function                                      @typescript-eslint/explicit-function-return-type
+   98:35  error    Missing return type on function                                      @typescript-eslint/explicit-function-return-type
+  108:17  warning  Async arrow function has too many lines (70). Maximum allowed is 50  max-lines-per-function
+  108:24  warning  Parameter should be a read only type                                 @typescript-eslint/prefer-readonly-parameter-types
+  108:29  warning  Parameter should be a read only type                                 @typescript-eslint/prefer-readonly-parameter-types
+  185:22  warning  Parameter should be a read only type                                 @typescript-eslint/prefer-readonly-parameter-types
+  185:27  warning  Parameter should be a read only type                                 @typescript-eslint/prefer-readonly-parameter-types
+  199:29  warning  Parameter should be a read only type                                 @typescript-eslint/prefer-readonly-parameter-types
+  199:34  warning  Parameter should be a read only type                                 @typescript-eslint/prefer-readonly-parameter-types
+  231:24  warning  Async arrow function has too many lines (61). Maximum allowed is 50  max-lines-per-function
+  231:31  warning  Parameter should be a read only type                                 @typescript-eslint/prefer-readonly-parameter-types
+  231:36  warning  Parameter should be a read only type                                 @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/routes/logs.ts
+   48:24  warning  Async arrow function has too many lines (147). Maximum allowed is 50  max-lines-per-function
+   48:24  warning  Async arrow function has a complexity of 18. Maximum allowed is 10    complexity
+  209:24  warning  Async arrow function has too many lines (83). Maximum allowed is 50   max-lines-per-function
+
+/Users/goodblock/Project/TruthLens/backend/src/routes/results.ts
+  62:73  error  Parsing error: Expression expected
+
+/Users/goodblock/Project/TruthLens/backend/src/routes/truthlens.ts
+  56:84  error  Parsing error: Expression expected
+
+/Users/goodblock/Project/TruthLens/backend/src/schemas/truthlens-api.ts
+  367:57  error  Parsing error: ',' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/services/AIDetectionService.ts
+   25:25  warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+   26:26  warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+   27:25  warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+   32:27  warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+   35:28  warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+   38:27  warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  187:3   warning  Method 'initializeModels' has too many lines (67). Maximum allowed is 50                                                                    max-lines-per-function
+  223:20  warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  263:23  warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  273:3   warning  Async method 'detect' has too many lines (101). Maximum allowed is 50                                                                       max-lines-per-function
+  273:16  error    Replace `request:·Readonly<AIDetectionRequest>` with `⏎····request:·Readonly<AIDetectionRequest>⏎··`                                        prettier/prettier
+  387:5   warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  405:39  warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  408:30  warning  Unexpected `await` inside a loop                                                                                                            no-await-in-loop
+  441:3   warning  Async method 'benchmark' has too many lines (76). Maximum allowed is 50                                                                     max-lines-per-function
+  441:18  warning  Async method 'benchmark' has a complexity of 19. Maximum allowed is 10                                                                      complexity
+  442:5   warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  455:24  warning  Unexpected `await` inside a loop                                                                                                            no-await-in-loop
+  545:3   warning  Async method 'analyzeFeatures' has too many lines (55). Maximum allowed is 50                                                               max-lines-per-function
+  545:33  error    Replace `text:·Readonly<string>` with `⏎····text:·Readonly<string>⏎··`                                                                      prettier/prettier
+  639:45  error    Replace `textLength:·Readonly<number>` with `⏎····textLength:·Readonly<number>⏎··`                                                          prettier/prettier
+  659:23  error    Replace `modelType:·Readonly<'standard'·|·'advanced'·|·'premium'>` with `⏎····modelType:·Readonly<'standard'·|·'advanced'·|·'premium'>⏎··`  prettier/prettier
+  682:5   warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  683:5   warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  740:5   warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  790:5   warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  803:36  warning  Unexpected `await` inside a loop                                                                                                            no-await-in-loop
+  842:3   warning  Method 'calculatePatternScore' has too many lines (84). Maximum allowed is 50                                                               max-lines-per-function
+  842:32  warning  Method 'calculatePatternScore' has a complexity of 12. Maximum allowed is 10                                                                complexity
+  859:34  warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  878:32  warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  950:5   warning  Parameter should be a read only type                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/AnalysisResultService.ts
+  156:47  error  Parsing error: '>' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/services/HealthService.ts
+  109:69  error  Parsing error: Expression expected
+
+/Users/goodblock/Project/TruthLens/backend/src/services/IntegrationCoordinator.ts
+  201:83  error  Parsing error: Expression expected
+
+/Users/goodblock/Project/TruthLens/backend/src/services/KoreanTextProcessor.ts
+   71:3   warning  Async method 'calculateMetrics' has too many lines (64). Maximum allowed is 50  max-lines-per-function
+   71:25  warning  Async method 'calculateMetrics' has a complexity of 12. Maximum allowed is 10   complexity
+   72:5   warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  168:28  error    Replace `text:·Readonly<string>` with `⏎····text:·Readonly<string>⏎··`          prettier/prettier
+  208:26  error    Replace `text:·Readonly<string>` with `⏎····text:·Readonly<string>⏎··`          prettier/prettier
+  216:39  warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  221:35  warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  224:35  warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  227:35  warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  345:3   error    Missing return type on function                                                 @typescript-eslint/explicit-function-return-type
+  369:14  warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  369:17  warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  371:13  warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  395:5   warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  395:5   error    'options' is defined but never used. Allowed unused args must match /^_/u       @typescript-eslint/no-unused-vars
+  403:57  warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  427:3   error    Missing return type on function                                                 @typescript-eslint/explicit-function-return-type
+  440:57  warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  502:35  warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  508:43  warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  596:33  warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+  624:14  error    Unexpected constant condition                                                   no-constant-condition
+  658:27  warning  Parameter should be a read only type                                            @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/PerformanceMonitoringService.ts
+  430:75  error  Parsing error: Expression expected
+
+/Users/goodblock/Project/TruthLens/backend/src/services/SimpleCachingService.ts
+   98:5   warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  243:7   warning  Unexpected `await` inside a loop      no-await-in-loop
+  258:5   warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  264:9   warning  Unexpected `await` inside a loop      no-await-in-loop
+  343:21  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/SuggestionGeneratorService.ts
+   11:10  error    'z' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                           @typescript-eslint/no-unused-vars
+   28:15  error    'TextMetricsType' is defined but never used. Allowed unused vars must match /^_/u                                                                                                             @typescript-eslint/no-unused-vars
+   61:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+   82:38  error    Replace `priority:·Readonly<SuggestionPriority>` with `⏎····priority:·Readonly<SuggestionPriority>⏎··`                                                                                        prettier/prettier
+  116:17  error    'text' is defined but never used. Allowed unused args must match /^_/u                                                                                                                        @typescript-eslint/no-unused-vars
+  123:17  error    'text' is defined but never used. Allowed unused args must match /^_/u                                                                                                                        @typescript-eslint/no-unused-vars
+  130:33  error    'text' is defined but never used. Allowed unused args must match /^_/u                                                                                                                        @typescript-eslint/no-unused-vars
+  137:25  error    'text' is defined but never used. Allowed unused args must match /^_/u                                                                                                                        @typescript-eslint/no-unused-vars
+  145:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  146:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  152:28  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  155:12  error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  155:27  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  156:11  error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  156:26  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  186:22  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  218:13  error    Unexpected string concatenation                                                                                                                                                               prefer-template
+  272:25  error    'mode' is defined but never used. Allowed unused args must match /^_/u                                                                                                                        @typescript-eslint/no-unused-vars
+  303:7   warning  Object Literal Property name `좋다` must match the RegExp: /^[a-zA-Z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*$|^[a-zA-Z][a-zA-Z0-9]*(_[a-zA-Z0-9]+)*$|^[A-Z][a-zA-Z0-9]*$|^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$/u   @typescript-eslint/naming-convention
+  304:7   warning  Object Literal Property name `나쁘다` must match the RegExp: /^[a-zA-Z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*$|^[a-zA-Z][a-zA-Z0-9]*(_[a-zA-Z0-9]+)*$|^[A-Z][a-zA-Z0-9]*$|^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$/u  @typescript-eslint/naming-convention
+  305:7   warning  Object Literal Property name `크다` must match the RegExp: /^[a-zA-Z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*$|^[a-zA-Z][a-zA-Z0-9]*(_[a-zA-Z0-9]+)*$|^[A-Z][a-zA-Z0-9]*$|^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$/u   @typescript-eslint/naming-convention
+  306:7   warning  Object Literal Property name `작다` must match the RegExp: /^[a-zA-Z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*$|^[a-zA-Z][a-zA-Z0-9]*(_[a-zA-Z0-9]+)*$|^[A-Z][a-zA-Z0-9]*$|^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$/u   @typescript-eslint/naming-convention
+  308:12  error    Unexpected nullable string value in conditional. Please handle the nullish/empty cases explicitly                                                                                             @typescript-eslint/strict-boolean-expressions
+  308:27  error    Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                     @typescript-eslint/prefer-nullish-coalescing
+  319:34  error    'index' is defined but never used. Allowed unused args must match /^_/u                                                                                                                       @typescript-eslint/no-unused-vars
+  395:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  453:3   warning  Async method 'generateProSuggestions' has too many lines (58). Maximum allowed is 50                                                                                                          max-lines-per-function
+  454:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  455:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  521:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  522:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  537:39  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  537:42  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  564:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  574:13  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  579:49  error    Missing return type on function                                                                                                                                                               @typescript-eslint/explicit-function-return-type
+  589:32  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  606:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  609:35  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  619:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  631:51  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  632:39  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  634:51  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  635:39  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  674:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  675:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  686:42  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  687:26  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  694:32  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  694:45  error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  694:51  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  758:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  787:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  796:21  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  821:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  822:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  822:5   error    'options' is defined but never used. Allowed unused args must match /^_/u                                                                                                                     @typescript-eslint/no-unused-vars
+  825:45  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  825:45  warning  Arrow function has a complexity of 11. Maximum allowed is 10                                                                                                                                  complexity
+  829:19  error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  829:34  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  832:9   error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  832:24  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  833:9   error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  833:24  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  835:20  error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  835:35  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  839:23  error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  839:38  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  840:22  error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  840:37  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  841:19  error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  841:34  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  845:9   error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  845:24  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  847:9   error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  847:24  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  848:9   error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  848:24  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  854:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  856:30  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  856:33  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  866:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  882:25  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  905:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  909:32  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  914:23  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  919:32  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  921:9   error    Unexpected nullable number value in conditional. Please handle the nullish/zero/NaN cases explicitly                                                                                          @typescript-eslint/strict-boolean-expressions
+  921:61  error    Prefer using nullish coalescing operator (`??`) instead of a logical or (`||`), as it is a safer operator                                                                                     @typescript-eslint/prefer-nullish-coalescing
+  927:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  931:32  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  931:45  error    Unexpected any value in conditional. An explicit comparison or type cast is required                                                                                                          @typescript-eslint/strict-boolean-expressions
+  931:51  error    Unexpected any. Specify a different type                                                                                                                                                      @typescript-eslint/no-explicit-any
+  937:5   warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  940:43  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  944:33  error    Replace `suggestions:·Readonly<IImprovementSuggestion[]>` with `⏎····suggestions:·Readonly<IImprovementSuggestion[]>⏎··`                                                                      prettier/prettier
+  944:33  warning  Parameter should be a read only type                                                                                                                                                          @typescript-eslint/prefer-readonly-parameter-types
+  944:33  error    'suggestions' is defined but never used. Allowed unused args must match /^_/u                                                                                                                 @typescript-eslint/no-unused-vars
+
+/Users/goodblock/Project/TruthLens/backend/src/services/SystemHealthOrchestrator.ts
+  686:68  error  Parsing error: Expression expected
+
+/Users/goodblock/Project/TruthLens/backend/src/services/TextAnalysisService.ts
+   90:15  error    Replace `private·readonly·dependencies:·Readonly<TextAnalysisServiceDependencies>` with `⏎····private·readonly·dependencies:·Readonly<TextAnalysisServiceDependencies>⏎··`  prettier/prettier
+   90:32  warning  Parameter should be a read only type                                                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+   95:3   warning  Async method 'analyze' has too many lines (121). Maximum allowed is 50                                                                                                      max-lines-per-function
+   95:16  warning  Async method 'analyze' has a complexity of 12. Maximum allowed is 10                                                                                                        complexity
+  231:5   warning  Parameter should be a read only type                                                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  260:22  error    Replace `requests:·Readonly<AnalysisRequest[]>` with `⏎····requests:·Readonly<AnalysisRequest[]>⏎··`                                                                        prettier/prettier
+  260:22  warning  Parameter should be a read only type                                                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  278:24  warning  Unexpected `await` inside a loop                                                                                                                                            no-await-in-loop
+  385:3   warning  Async method 'getStatus' has too many lines (53). Maximum allowed is 50                                                                                                     max-lines-per-function
+  445:5   warning  Parameter should be a read only type                                                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  474:33  error    Replace `key:·Readonly<string>` with `⏎····key:·Readonly<string>⏎··`                                                                                                        prettier/prettier
+  498:5   warning  Parameter should be a read only type                                                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+  532:5   warning  Parameter should be a read only type                                                                                                                                        @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/TruthLensModelService.ts
+   35:3   warning  Method 'initializeModels' has too many lines (75). Maximum allowed is 50  max-lines-per-function
+  121:47  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  127:10  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  127:13  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  159:9   warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  174:46  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  174:52  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  185:46  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  185:52  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  217:5   warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  221:9   warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  266:26  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  296:25  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  328:3   error    Missing return type on function                                           @typescript-eslint/explicit-module-boundary-types
+  328:3   error    Missing return type on function                                           @typescript-eslint/explicit-function-return-type
+  330:46  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  334:8   warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  334:13  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  343:34  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  346:34  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  349:34  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  378:11  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  382:43  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  384:34  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+  384:42  warning  Parameter should be a read only type                                      @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/UserSessionService.ts
+  84:68  error  Parsing error: Expression expected
+
+/Users/goodblock/Project/TruthLens/backend/src/services/contracts/IAIDetectionService.ts
+  102:46  error  Parsing error: ',' expected
+
+/Users/goodblock/Project/TruthLens/backend/src/services/contracts/IAnalyticsService.ts
+  185:14  warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  192:20  warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  202:5   warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  218:5   warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  238:24  error    Replace `timeRange:·Readonly<{·startDate:·Date;·endDate:·Date·}>` with `⏎····timeRange:·Readonly<{·startDate:·Date;·endDate:·Date·}>⏎··`  prettier/prettier
+  238:24  warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  254:25  warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  271:16  warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/contracts/IAuthenticationService.ts
+  50:11  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/contracts/ICachingService.ts
+  125:5  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  206:5  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/contracts/IConfigurationService.ts
+   39:21  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+   43:32  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+   45:25  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+   47:44  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+   55:14  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  112:12  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/contracts/IFeedbackService.ts
+   48:5   warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  158:18  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  170:16  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  191:19  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/contracts/IHealthCheckService.ts
+  158:46  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  162:5   warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  165:20  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  180:14  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  189:22  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  250:16  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/contracts/IKoreanTextProcessor.ts
+  162:20  error    Replace `request:·Readonly<KoreanTextProcessRequest>` with `⏎····request:·Readonly<KoreanTextProcessRequest>⏎··`  prettier/prettier
+  162:20  warning  Parameter should be a read only type                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  176:22  error    Replace `text:·Readonly<string>` with `⏎····text:·Readonly<string>⏎··`                                            prettier/prettier
+
+/Users/goodblock/Project/TruthLens/backend/src/services/contracts/ILoggingService.ts
+  124:26  warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  127:5   warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  131:31  warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  140:14  warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  145:26  warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  145:41  warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  150:25  warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  155:25  warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  160:25  warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  165:26  warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  173:5   warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  174:5   warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  180:20  warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  180:42  warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  185:24  warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  185:51  warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  193:5   warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  194:5   warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  205:5   warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  215:5   warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  235:5   warning  Parameter should be a read only type                                              @typescript-eslint/prefer-readonly-parameter-types
+  247:20  error    Replace `timeRange:·Readonly<number>` with `⏎····timeRange:·Readonly<number>⏎··`  prettier/prettier
+
+/Users/goodblock/Project/TruthLens/backend/src/services/contracts/INotificationService.ts
+  242:20  error    Replace `request:·Readonly<NotificationRequest>` with `⏎····request:·Readonly<NotificationRequest>⏎··`                                    prettier/prettier
+  242:20  warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  249:25  warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  260:24  error    Replace `request:·Readonly<NotificationRequest>` with `⏎····request:·Readonly<NotificationRequest>⏎··`                                    prettier/prettier
+  260:24  warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  277:5   warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  297:30  warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  304:22  error    Replace `userId:·Readonly<string>` with `⏎····userId:·Readonly<string>⏎··`                                                                prettier/prettier
+  314:5   warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  325:5   warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  353:24  error    Replace `timeRange:·Readonly<{·startDate:·Date;·endDate:·Date·}>` with `⏎····timeRange:·Readonly<{·startDate:·Date;·endDate:·Date·}>⏎··`  prettier/prettier
+  353:24  warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  397:5   warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+  440:12  warning  Parameter should be a read only type                                                                                                      @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/contracts/IPerformanceMonitoringService.ts
+  182:5   warning  Parameter should be a read only type                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  183:5   warning  Parameter should be a read only type                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  196:24  error    Replace `window:·Readonly<'1m'·|·'5m'·|·'1h'·|·'1d'>` with `⏎····window:·Readonly<'1m'·|·'5m'·|·'1h'·|·'1d'>⏎··`  prettier/prettier
+  214:21  warning  Parameter should be a read only type                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  252:20  warning  Parameter should be a read only type                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  257:17  warning  Parameter should be a read only type                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  262:22  warning  Parameter should be a read only type                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  267:24  warning  Parameter should be a read only type                                                                              @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/contracts/ISuggestionGeneratorService.ts
+  204:5  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  214:5  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  215:5  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  237:5  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  238:5  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  253:5  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  268:5  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  279:5  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  298:5  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+  299:5  warning  Parameter should be a read only type  @typescript-eslint/prefer-readonly-parameter-types
+
+/Users/goodblock/Project/TruthLens/backend/src/services/contracts/ITextAnalysisService.ts
+  20:78  error  Parsing error: Expression expected
+
+/Users/goodblock/Project/TruthLens/backend/src/types/express.d.ts
+  0:0  error  Parsing error: ESLint was configured to run on `<tsconfigRootDir>/src/types/express.d.ts` using `parserOptions.project`: /users/goodblock/project/truthlens/backend/tsconfig.json
+However, that TSConfig does not include this file. Either:
+- Change ESLint's list of included files to not include this file
+- Change that TSConfig to include this file
+- Create a new TSConfig that includes this file and include it in your parserOptions.project
+See the typescript-eslint docs for more info: https://typescript-eslint.io/linting/troubleshooting#i-get-errors-telling-me-eslint-was-configured-to-run--however-that-tsconfig-does-not--none-of-those-tsconfigs-include-this-file
+
+/Users/goodblock/Project/TruthLens/backend/src/types/express.ts
+  8:3  error  ES2015 module syntax is preferred over namespaces  @typescript-eslint/no-namespace
+
+/Users/goodblock/Project/TruthLens/backend/src/utils/config.original.ts
+   12:5   error    Prefer using an optional chain expression instead, as it's more concise and easier to read  @typescript-eslint/prefer-optional-chain
+   78:21  warning  Arrow function has too many lines (83). Maximum allowed is 50                               max-lines-per-function
+  135:30  warning  Parameter should be a read only type                                                        @typescript-eslint/prefer-readonly-parameter-types
+  156:30  warning  Parameter should be a read only type                                                        @typescript-eslint/prefer-readonly-parameter-types
+  181:9   error    Prefer using an optional chain expression instead, as it's more concise and easier to read  @typescript-eslint/prefer-optional-chain
+  215:3   error    Prefer using an optional chain expression instead, as it's more concise and easier to read  @typescript-eslint/prefer-optional-chain
+
+/Users/goodblock/Project/TruthLens/backend/src/utils/logger.ts
+   99:19  error    Replace `value:·Readonly<unknown>` with `⏎··value:·Readonly<unknown>⏎`                                                                                            prettier/prettier
+  136:33  warning  Parameter should be a read only type                                                                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  181:26  warning  Parameter should be a read only type                                                                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  208:26  warning  Parameter should be a read only type                                                                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  223:22  warning  Arrow function has too many lines (51). Maximum allowed is 50                                                                                                     max-lines-per-function
+  287:34  warning  Arrow function has too many lines (53). Maximum allowed is 50                                                                                                     max-lines-per-function
+  287:34  warning  Arrow function has a complexity of 19. Maximum allowed is 10                                                                                                      complexity
+  288:3   warning  Parameter should be a read only type                                                                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  334:37  warning  Parameter should be a read only type                                                                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  346:39  error    Insert `⏎··`                                                                                                                                                      prettier/prettier
+  347:1   error    Replace `··` with `····`                                                                                                                                          prettier/prettier
+  348:1   error    Insert `··`                                                                                                                                                       prettier/prettier
+  349:1   error    Replace `··` with `····`                                                                                                                                          prettier/prettier
+  350:1   error    Insert `··`                                                                                                                                                       prettier/prettier
+  351:1   error    Replace `··` with `····`                                                                                                                                          prettier/prettier
+  352:1   error    Insert `··`                                                                                                                                                       prettier/prettier
+  353:3   error    Insert `··`                                                                                                                                                       prettier/prettier
+  354:1   error    Insert `··`                                                                                                                                                       prettier/prettier
+  355:3   error    Insert `··`                                                                                                                                                       prettier/prettier
+  356:1   error    Insert `··`                                                                                                                                                       prettier/prettier
+  357:3   error    Insert `··`                                                                                                                                                       prettier/prettier
+  358:1   error    Insert `··`                                                                                                                                                       prettier/prettier
+  359:1   error    Replace `}>` with `··}>⏎`                                                                                                                                         prettier/prettier
+  383:46  error    Insert `⏎··`                                                                                                                                                      prettier/prettier
+  384:3   error    Insert `··`                                                                                                                                                       prettier/prettier
+  385:1   error    Replace `··` with `····`                                                                                                                                          prettier/prettier
+  386:1   error    Insert `··`                                                                                                                                                       prettier/prettier
+  387:3   error    Insert `··`                                                                                                                                                       prettier/prettier
+  388:1   error    Replace `··` with `····`                                                                                                                                          prettier/prettier
+  389:1   error    Insert `··`                                                                                                                                                       prettier/prettier
+  390:3   error    Insert `··`                                                                                                                                                       prettier/prettier
+  391:1   error    Replace `··` with `····`                                                                                                                                          prettier/prettier
+  392:1   error    Insert `··`                                                                                                                                                       prettier/prettier
+  393:1   error    Replace `}>` with `··}>⏎`                                                                                                                                         prettier/prettier
+  413:15  warning  Parameter should be a read only type                                                                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  420:36  warning  Parameter should be a read only type                                                                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  428:35  warning  Parameter should be a read only type                                                                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  436:35  warning  Parameter should be a read only type                                                                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  444:36  warning  Parameter should be a read only type                                                                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  460:39  warning  Parameter should be a read only type                                                                                                                              @typescript-eslint/prefer-readonly-parameter-types
+  468:15  error    Replace `message:·Readonly<string>,·meta:·Readonly<PerformanceLogMetadata>` with `⏎····message:·Readonly<string>,⏎····meta:·Readonly<PerformanceLogMetadata>⏎··`  prettier/prettier
+
+✖ 395 problems (137 errors, 258 warnings)
+  57 errors and 0 warnings potentially fixable with the `--fix` option.
+

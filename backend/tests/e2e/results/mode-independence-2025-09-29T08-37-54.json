@@ -1,0 +1,625 @@
+{
+  "test_info": {
+    "test_text": "오늘 회사에서 새로운 프로젝트를 시작했습니다. 팀원들과 함께 기획안을 검토하고 일정을 조율했어요. 다음 주까지 초기 설계를 완료해야 하는 상황입니다.",
+    "total_iterations": 100,
+    "completed_iterations": 38,
+    "timestamp": "2025-09-29T08:37:54.989Z"
+  },
+  "statistics": {
+    "success_rate": "86.84",
+    "total_tests": 38,
+    "successful_tests": 33,
+    "failed_tests": 5,
+    "independence_rate": "100.00",
+    "independent_tests": 33,
+    "drift_stats": {
+      "avg": "0.0000",
+      "median": "0.0000",
+      "max": "0.0000",
+      "min": "0.0000",
+      "p95": "0.0000"
+    },
+    "probability_stats": {
+      "lite1": {
+        "avg": "44.00",
+        "min": 44,
+        "max": 44
+      },
+      "pro": {
+        "avg": "74.00",
+        "min": 74,
+        "max": 74
+      },
+      "lite2": {
+        "avg": "44.00",
+        "min": 44,
+        "max": 44
+      }
+    },
+    "performance_stats": {
+      "avg_total_time": "1834.00",
+      "min_total_time": 1834,
+      "max_total_time": 1834
+    }
+  },
+  "detailed_results": [
+    {
+      "iteration": 19,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:52.727Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:52.780Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:52.832Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 20,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:52.865Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:52.919Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:52.971Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 21,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.004Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:53.058Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.111Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 22,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.144Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:53.197Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.250Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 23,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.282Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:53.335Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.388Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 24,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.420Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:53.474Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.527Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 25,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.558Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:53.612Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.664Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 26,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.697Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:53.750Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.803Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 27,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.836Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:53.889Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.942Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 28,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:53.975Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:54.029Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:54.082Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 29,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:54.115Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:54.168Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:54.221Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 30,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:54.254Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:54.307Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:54.360Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 31,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:54.393Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:54.446Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:54.499Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 32,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:54.531Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:54.584Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:54.637Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 33,
+      "success": true,
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:54.670Z"
+        },
+        {
+          "step": "pro",
+          "aiProbability": 74,
+          "confidence": 0.95,
+          "processingTimeMs": 732,
+          "suggestions": 3,
+          "timestamp": "2025-09-29T08:37:54.722Z"
+        },
+        {
+          "step": "lite2",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:54.774Z"
+        }
+      ],
+      "analysis": {
+        "lite1_probability": 44,
+        "pro_probability": 74,
+        "lite2_probability": 44,
+        "mode_drift": 0,
+        "is_independent": true,
+        "total_time": 1834
+      }
+    },
+    {
+      "iteration": 34,
+      "success": false,
+      "error": "HTTP 429: Too Many Requests",
+      "results": [
+        {
+          "step": "lite1",
+          "aiProbability": 44,
+          "confidence": 0.95,
+          "processingTimeMs": 551,
+          "timestamp": "2025-09-29T08:37:54.805Z"
+        }
+      ]
+    },
+    {
+      "iteration": 35,
+      "success": false,
+      "error": "HTTP 429: Too Many Requests",
+      "results": []
+    },
+    {
+      "iteration": 36,
+      "success": false,
+      "error": "HTTP 429: Too Many Requests",
+      "results": []
+    },
+    {
+      "iteration": 37,
+      "success": false,
+      "error": "HTTP 429: Too Many Requests",
+      "results": []
+    },
+    {
+      "iteration": 38,
+      "success": false,
+      "error": "HTTP 429: Too Many Requests",
+      "results": []
+    }
+  ]
+}

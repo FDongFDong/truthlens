@@ -47,7 +47,33 @@
 ## Constitution Check
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+### TDD 준수 (CRITICAL)
+- [ ] 모든 기능에 테스트 우선 작성 계획 포함
+- [ ] Red-Green-Refactor 사이클 명시
+
+### 단순성 검증
+- [ ] 불필요한 추상화/일반화 없음
+- [ ] 요구사항 범위 내 설계
+- [ ] YAGNI 원칙 준수
+
+### 모듈화 검증
+- [ ] UI/서비스/도메인/인프라 레이어 분리 명확
+- [ ] 순환 의존 없음
+- [ ] 단방향 의존성만 존재
+
+### 품질 기준
+- [ ] 재현성 보장 방안 포함 (난수 고정, 버전 태깅)
+- [ ] 성능 목표 정의 (Lite ≤2s, Pro ≤5s for 1000자)
+- [ ] 한글 에러 메시지 계획
+
+### 테스트 계획
+- [ ] Unit/Integration/E2E 테스트 모두 계획됨
+- [ ] 커버리지 목표: 전체 80%, 핵심 경로 100%
+- [ ] 비기능 테스트 포함 (타임아웃, 엣지케이스, 한글 처리)
+
+### 문서화
+- [ ] 한글 주석 계획 (의도/전제/한계/대안)
+- [ ] README/ADR 업데이트 계획
 
 ## Project Structure
 
@@ -209,4 +235,4 @@ ios/ or android/
 - [ ] Complexity deviations documented
 
 ---
-*Based on Constitution v2.1.1 - See `/memory/constitution.md`*
+*Based on TruthLens Constitution v1.0.0 - See `.specify/memory/constitution.md`*

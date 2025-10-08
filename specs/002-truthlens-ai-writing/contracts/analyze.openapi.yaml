@@ -1,0 +1,641 @@
+openapi: 3.0.3
+info:
+  title: TruthLens Analysis API
+  version: 1.0.0
+  description: |
+    TruthLens AI 작성 확률 분석 API
+
+    한국어 텍스트를 분석하여 AI 작성 확률과 개선 제안을 제공합니다.
+
+    ## 특징
+    - 실시간 분석 (Lite ≤2초, Pro ≤5초)
+    - 한국어 특화 메트릭
+    - 프라이버시 우선 (원문 미저장)
+    - 오프라인 지원 가능
+
+  contact:
+    name: TruthLens Team
+  license:
+    name: MIT
+
+servers:
+  - url: http://localhost:8000/api
+    description: 로컬 개발 서버
+  - url: https://api.truthlens.dev
+    description: 프로덕션 서버
+
+paths:
+  /analyze:
+    post:
+      summary: 텍스트 AI 작성 확률 분석
+      description: |
+        한국어 텍스트를 분석하여 AI 작성 확률을 판정하고 개선 제안을 제공합니다.
+
+        ## 처리 시간 목표
+        - Lite 모드: ≤ 2초 (1000자 기준)
+        - Pro 모드: ≤ 5초 (1000자 기준)
+
+        ## 보안
+        - 원문 텍스트는 서버에 저장되지 않음
+        - 텍스트 해시만 응답에 포함
+
+      operationId: analyzeText
+      tags:
+        - Analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnalyzeRequest'
+            examples:
+              lite_mode:
+                summary: Lite 모드 분석 요청
+                value:
+                  text: "인공지능 기술의 발전으로 인해 많은 분야에서 혁신이 일어나고 있습니다."
+                  mode: "lite"
+                  options:
+                    includeMetrics: true
+              pro_mode:
+                summary: Pro 모드 분석 요청
+                value:
+                  text: "인공지능 기술의 발전으로 인해 많은 분야에서 혁신이 일어나고 있습니다. 특히 자연어 처리 영역에서는 GPT와 같은 대화형 AI가 등장하면서 사람과 유사한 수준의 텍스트 생성이 가능해졌습니다."
+                  mode: "pro"
+                  options:
+                    includeMetrics: true
+                    includeSuggestions: true
+                    maxSuggestions: 10
+      responses:
+        '200':
+          description: 분석 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyzeResponse'
+              examples:
+                lite_result:
+                  summary: Lite 모드 결과
+                  value:
+                    id: "550e8400-e29b-41d4-a716-446655440000"
+                    textHash: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                    aiProbability: 35.7
+                    confidence: 0.842
+                    mode: "lite"
+                    analyzedAt: "2025-01-27T10:30:00Z"
+                    processingTimeMs: 1250
+                    modelInfo:
+                      name: "TruthLens-Korean"
+                      version: "1.2.0"
+                      type: "hybrid"
+                    textMetrics:
+                      characterCount: 45
+                      wordCount: 12
+                      sentenceCount: 1
+                      avgSentenceLength: 45
+                      vocabularyDiversity: 0.92
+                      syntaxComplexity: 0.65
+                pro_result:
+                  summary: Pro 모드 결과
+                  value:
+                    id: "550e8400-e29b-41d4-a716-446655440001"
+                    textHash: "f7c3bc1d808e04732adf679965ccc34ca7ae3441"
+                    aiProbability: 72.3
+                    confidence: 0.896
+                    mode: "pro"
+                    analyzedAt: "2025-01-27T10:30:00Z"
+                    processingTimeMs: 3850
+                    modelInfo:
+                      name: "TruthLens-Korean-Pro"
+                      version: "1.2.0"
+                      type: "hybrid"
+                    suggestions:
+                      - id: "sugg-001"
+                        type: "naturalness"
+                        content: "'등장하면서'보다는 '등장함에 따라'가 더 자연스럽습니다"
+                        before: "GPT와 같은 대화형 AI가 등장하면서"
+                        after: "GPT와 같은 대화형 AI가 등장함에 따라"
+                        priority: 2
+                        confidence: 0.75
+        '400':
+          description: 잘못된 요청
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                empty_text:
+                  summary: 빈 텍스트
+                  value:
+                    error: "VALIDATION_ERROR"
+                    message: "텍스트가 비어있습니다"
+                    code: "EMPTY_TEXT"
+                    timestamp: "2025-01-27T10:30:00Z"
+                text_too_long:
+                  summary: 텍스트 길이 초과
+                  value:
+                    error: "VALIDATION_ERROR"
+                    message: "텍스트가 너무 깁니다 (최대 8000자)"
+                    code: "TEXT_TOO_LONG"
+                    timestamp: "2025-01-27T10:30:00Z"
+        '429':
+          description: 요청 한도 초과
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: "RATE_LIMIT_EXCEEDED"
+                message: "요청 한도를 초과했습니다. 잠시 후 다시 시도해주세요"
+                code: "TOO_MANY_REQUESTS"
+                retryAfter: 60
+                timestamp: "2025-01-27T10:30:00Z"
+        '500':
+          description: 서버 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: "INTERNAL_ERROR"
+                message: "분석 중 오류가 발생했습니다"
+                code: "ANALYSIS_FAILED"
+                timestamp: "2025-01-27T10:30:00Z"
+
+  /models:
+    get:
+      summary: 사용 가능한 모델 목록 조회
+      description: |
+        현재 사용 가능한 AI 분석 모델들의 정보를 조회합니다.
+
+        ## 캐싱
+        - 클라이언트 캐싱: 1시간
+        - CDN 캐싱: 30분
+
+      operationId: getModels
+      tags:
+        - Models
+      responses:
+        '200':
+          description: 모델 목록 조회 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModelsResponse'
+              example:
+                models:
+                  - name: "TruthLens-Korean"
+                    version: "1.2.0"
+                    type: "hybrid"
+                    supportedModes: ["lite"]
+                    performance:
+                      f1Score: 0.87
+                      auc: 0.92
+                      precision: 0.85
+                      recall: 0.89
+                    trainingData:
+                      dataset: "Korean-AI-Detection-v2"
+                      size: 150000
+                      lastUpdated: "2025-01-20T00:00:00Z"
+                  - name: "TruthLens-Korean-Pro"
+                    version: "1.2.0"
+                    type: "hybrid"
+                    supportedModes: ["pro"]
+                    performance:
+                      f1Score: 0.91
+                      auc: 0.95
+                      precision: 0.89
+                      recall: 0.93
+                    trainingData:
+                      dataset: "Korean-AI-Detection-Pro-v2"
+                      size: 300000
+                      lastUpdated: "2025-01-20T00:00:00Z"
+        '500':
+          description: 서버 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /feedback:
+    post:
+      summary: 사용자 피드백 수집
+      description: |
+        분석 결과에 대한 사용자 피드백을 수집합니다.
+
+        ## 프라이버시
+        - 개인 식별 정보는 저장되지 않음
+        - 집계된 피드백만 서버에 보관
+
+      operationId: submitFeedback
+      tags:
+        - Feedback
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackRequest'
+            examples:
+              accuracy_feedback:
+                summary: 정확도 피드백
+                value:
+                  analysisId: "550e8400-e29b-41d4-a716-446655440000"
+                  type: "accuracy"
+                  rating: 4
+                  actualAiGenerated: false
+                  comment: "사람이 쓴 글인데 AI 확률이 높게 나왔어요"
+              suggestion_feedback:
+                summary: 제안 피드백
+                value:
+                  analysisId: "550e8400-e29b-41d4-a716-446655440001"
+                  type: "suggestion"
+                  rating: 5
+                  comment: "제안이 매우 유용했습니다"
+      responses:
+        '201':
+          description: 피드백 수집 완료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedbackResponse'
+              example:
+                id: "feedback-001"
+                message: "소중한 피드백 감사합니다"
+                timestamp: "2025-01-27T10:30:00Z"
+        '400':
+          description: 잘못된 요청
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    AnalyzeRequest:
+      type: object
+      required:
+        - text
+        - mode
+      properties:
+        text:
+          type: string
+          description: 분석할 텍스트 (한국어)
+          minLength: 1
+          maxLength: 8000
+          example: "인공지능 기술의 발전으로 인해 많은 분야에서 혁신이 일어나고 있습니다."
+        mode:
+          type: string
+          enum: [lite, pro]
+          description: |
+            분석 모드
+            - lite: 빠른 분석 (≤2초)
+            - pro: 상세 분석 + 개선 제안 (≤5초)
+          example: "lite"
+        options:
+          type: object
+          description: 추가 옵션
+          properties:
+            includeMetrics:
+              type: boolean
+              description: 텍스트 메트릭 포함 여부
+              default: true
+            includeSuggestions:
+              type: boolean
+              description: 개선 제안 포함 여부 (Pro 모드만)
+              default: true
+            maxSuggestions:
+              type: integer
+              description: 최대 제안 개수
+              minimum: 1
+              maximum: 20
+              default: 10
+
+    AnalyzeResponse:
+      type: object
+      required:
+        - id
+        - textHash
+        - aiProbability
+        - confidence
+        - mode
+        - analyzedAt
+        - processingTimeMs
+        - modelInfo
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: 분석 결과 고유 ID
+        textHash:
+          type: string
+          description: 텍스트 해시 (SHA-256)
+          pattern: "^[a-f0-9]{64}$"
+        aiProbability:
+          type: number
+          description: AI 작성 확률 (0-100%)
+          minimum: 0
+          maximum: 100
+        confidence:
+          type: number
+          description: 신뢰도 점수 (0-1)
+          minimum: 0
+          maximum: 1
+        mode:
+          type: string
+          enum: [lite, pro]
+          description: 사용된 분석 모드
+        analyzedAt:
+          type: string
+          format: date-time
+          description: 분석 시각
+        processingTimeMs:
+          type: integer
+          description: 처리 시간 (밀리초)
+          minimum: 0
+        modelInfo:
+          $ref: '#/components/schemas/ModelInfo'
+        textMetrics:
+          $ref: '#/components/schemas/TextMetrics'
+        suggestions:
+          type: array
+          description: 개선 제안 (Pro 모드만)
+          items:
+            $ref: '#/components/schemas/ImprovementSuggestion'
+
+    ModelInfo:
+      type: object
+      required:
+        - name
+        - version
+        - type
+      properties:
+        name:
+          type: string
+          description: 모델 이름
+        version:
+          type: string
+          description: 모델 버전
+          pattern: "^\\d+\\.\\d+\\.\\d+$"
+        type:
+          type: string
+          enum: [hybrid, neural, rule-based]
+          description: 모델 유형
+
+    TextMetrics:
+      type: object
+      required:
+        - characterCount
+        - wordCount
+        - sentenceCount
+        - avgSentenceLength
+        - vocabularyDiversity
+        - syntaxComplexity
+      properties:
+        characterCount:
+          type: integer
+          description: 총 문자 수
+          minimum: 0
+        wordCount:
+          type: integer
+          description: 총 단어 수
+          minimum: 0
+        sentenceCount:
+          type: integer
+          description: 총 문장 수
+          minimum: 1
+        avgSentenceLength:
+          type: number
+          description: 평균 문장 길이
+          minimum: 0
+        vocabularyDiversity:
+          type: number
+          description: 어휘 다양성 (TTR)
+          minimum: 0
+          maximum: 1
+        syntaxComplexity:
+          type: number
+          description: 구문 복잡도 점수
+          minimum: 0
+          maximum: 1
+        koreanSpecific:
+          type: object
+          description: 한글 특화 메트릭
+          properties:
+            particlePattern:
+              type: number
+              minimum: 0
+              maximum: 1
+            endingComplexity:
+              type: number
+              minimum: 0
+              maximum: 1
+            hanjaRatio:
+              type: number
+              minimum: 0
+              maximum: 1
+            loanwordRatio:
+              type: number
+              minimum: 0
+              maximum: 1
+
+    ImprovementSuggestion:
+      type: object
+      required:
+        - id
+        - type
+        - content
+        - before
+        - after
+        - priority
+        - confidence
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: 제안 고유 ID
+        type:
+          type: string
+          enum: [grammar, style, vocabulary, structure, naturalness, clarity]
+          description: 제안 유형
+        content:
+          type: string
+          description: 제안 내용 (한글)
+          maxLength: 500
+        before:
+          type: string
+          description: 적용 전 텍스트
+        after:
+          type: string
+          description: 적용 후 텍스트
+        priority:
+          type: integer
+          enum: [1, 2, 3]
+          description: 우선순위 (1=높음, 2=보통, 3=낮음)
+        confidence:
+          type: number
+          description: 신뢰도 점수
+          minimum: 0
+          maximum: 1
+
+    ModelsResponse:
+      type: object
+      required:
+        - models
+      properties:
+        models:
+          type: array
+          items:
+            $ref: '#/components/schemas/ModelDetail'
+
+    ModelDetail:
+      type: object
+      required:
+        - name
+        - version
+        - type
+        - supportedModes
+        - performance
+        - trainingData
+      properties:
+        name:
+          type: string
+          description: 모델 이름
+        version:
+          type: string
+          description: 모델 버전
+        type:
+          type: string
+          enum: [hybrid, neural, rule-based]
+        supportedModes:
+          type: array
+          items:
+            type: string
+            enum: [lite, pro]
+        performance:
+          type: object
+          required:
+            - f1Score
+            - auc
+            - precision
+            - recall
+          properties:
+            f1Score:
+              type: number
+              minimum: 0
+              maximum: 1
+            auc:
+              type: number
+              minimum: 0
+              maximum: 1
+            precision:
+              type: number
+              minimum: 0
+              maximum: 1
+            recall:
+              type: number
+              minimum: 0
+              maximum: 1
+        trainingData:
+          type: object
+          required:
+            - dataset
+            - size
+            - lastUpdated
+          properties:
+            dataset:
+              type: string
+            size:
+              type: integer
+              minimum: 0
+            lastUpdated:
+              type: string
+              format: date-time
+
+    FeedbackRequest:
+      type: object
+      required:
+        - analysisId
+        - type
+        - rating
+      properties:
+        analysisId:
+          type: string
+          format: uuid
+          description: 피드백 대상 분석 ID
+        type:
+          type: string
+          enum: [accuracy, suggestion, performance, general]
+          description: 피드백 유형
+        rating:
+          type: integer
+          enum: [1, 2, 3, 4, 5]
+          description: 만족도 점수
+        actualAiGenerated:
+          type: boolean
+          description: 실제 AI 작성 여부 (accuracy 타입일 때)
+        comment:
+          type: string
+          description: 상세 피드백
+          maxLength: 1000
+
+    FeedbackResponse:
+      type: object
+      required:
+        - id
+        - message
+        - timestamp
+      properties:
+        id:
+          type: string
+          description: 피드백 ID
+        message:
+          type: string
+          description: 응답 메시지
+        timestamp:
+          type: string
+          format: date-time
+          description: 수집 시각
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+        - code
+        - timestamp
+      properties:
+        error:
+          type: string
+          description: 오류 유형
+        message:
+          type: string
+          description: 사용자용 오류 메시지 (한글)
+        code:
+          type: string
+          description: 오류 코드
+        timestamp:
+          type: string
+          format: date-time
+          description: 오류 발생 시각
+        retryAfter:
+          type: integer
+          description: 재시도 대기 시간 (초)
+
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: API 키 인증 (선택사항)
+
+security:
+  - {}
+  - ApiKeyAuth: []
+
+tags:
+  - name: Analysis
+    description: 텍스트 AI 작성 확률 분석
+  - name: Models
+    description: 모델 정보 조회
+  - name: Feedback
+    description: 사용자 피드백 수집

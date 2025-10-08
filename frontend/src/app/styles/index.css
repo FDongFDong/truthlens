@@ -1,0 +1,268 @@
+/**
+ * TruthLens 전역 스타일
+ * 
+ * 의도: Tailwind CSS 기본 스타일 + 한국어 웹 에플리케이션 커스텀 스타일
+ * 전제: Tailwind CSS v4 및 Pretendard 폰트 로드
+ * 한계: 브라우저 호환성에 따른 폰트 폴백 필요
+ * 대안: 시스템 폰트를 사용한 폴백 체계 구축
+ */
+
+@import 'tailwindcss';
+
+/* Pretendard 폰트 로드 */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css');
+
+/* CSS 리셋 및 기본 스타일 */
+@layer base {
+  /* 루트 엘리먼트 기본 설정 */
+  :root {
+    /* 한국어 타이포그래피에 최적화된 사용자 정의 속성 */
+    --font-pretendard: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+    
+    /* 디자인 토큰 */
+    --color-primary: theme('colors.primary.500');
+    --color-success: theme('colors.success.500');
+    --color-warning: theme('colors.warning.500');
+    --color-error: theme('colors.error.500');
+    
+    /* Z-index 레이어 */
+    --z-modal: 1000;
+    --z-toast: 1100;
+    --z-tooltip: 1200;
+    
+    /* 모션 감소 설정 */
+    --motion-reduce: no-preference;
+  }
+  
+  /* 미디어 쿼리: 접근성 준수 */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --motion-reduce: reduce;
+    }
+    
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  
+  /* 다크 모드 지원 */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+    }
+  }
+  
+  /* HTML 기본 설정 */
+  html {
+    /* 한국어 읽기에 최적화된 line-height */
+    @apply text-base leading-relaxed;
+    
+    /* 스크롤 동작 개선 */
+    scroll-behavior: smooth;
+    
+    /* 한국어 문자 렌더링 최적화 */
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    
+    /* 타이포그래피 커닝 */
+    font-kerning: auto;
+    font-variant-ligatures: common-ligatures;
+  }
+  
+  /* BODY 기본 스타일 */
+  body {
+    @apply bg-white text-neutral-900 font-sans;
+    
+    /* 한국어 텍스트를 위한 최적 line-height */
+    line-height: 1.6;
+    
+    /* 모바일 의리 스크롤 예방 */
+    overscroll-behavior: none;
+    
+    /* iOS Safari 이상 동작 방지 */
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* 루트 컴포넌트 */
+  #root {
+    @apply min-h-screen;
+    
+    /* Flexbox 레이아웃 준비 */
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* 기본 요소 리셋 */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* 링크 스타일 */
+  a {
+    @apply text-primary-600 hover:text-primary-700 transition-colors;
+    text-decoration: none;
+  }
+  
+  /* 버튼 기본 스타일 */
+  button {
+    @apply cursor-pointer;
+    background: none;
+    border: none;
+    font: inherit;
+  }
+  
+  /* 입력 요소 */
+  input,
+  textarea,
+  select {
+    font: inherit;
+    @apply border border-neutral-300 rounded-md px-3 py-2;
+  }
+  
+  /* 이미지 기본 설정 */
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  /* SVG 아이콘 */
+  svg {
+    display: inline-block;
+    vertical-align: middle;
+  }
+}
+
+/* 커스텀 컴포넌트 스타일 */
+@layer components {
+  /* 로딩 스피너 */
+  .loading-spinner {
+    @apply animate-spin rounded-full border-2 border-neutral-200 border-t-primary-500;
+    width: 1rem;
+    height: 1rem;
+  }
+  
+  /* 커스텀 스크롤바 */
+  .scrollbar-styled {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.neutral.300') theme('colors.neutral.100');
+  }
+  
+  .scrollbar-styled::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .scrollbar-styled::-webkit-scrollbar-track {
+    @apply bg-neutral-100 rounded-full;
+  }
+  
+  .scrollbar-styled::-webkit-scrollbar-thumb {
+    @apply bg-neutral-300 rounded-full hover:bg-neutral-400;
+  }
+  
+  /* 초점 링 접근성 */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+  
+  /* 그림자 스타일 */
+  .shadow-soft {
+    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-medium {
+    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.12);
+  }
+  
+  .shadow-large {
+    box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* 유틸리티 클래스 */
+@layer utilities {
+  /* 스크린 리더 전용 클래스 */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  /* 한국어 단어 끊기 */
+  .break-keep {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  
+  /* 비주얼 취소 */
+  .safe-area-inset {
+    padding-top: env(safe-area-inset-top);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+  }
+  
+  /* GPU 가속 */
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+}
+
+/* 인쇄 스타일 */
+@media print {
+  @page {
+    margin: 0.5in;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+  
+  a[href]::after {
+    content: ' (' attr(href) ')';
+  }
+  
+  img {
+    page-break-inside: avoid;
+  }
+  
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
+  
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}

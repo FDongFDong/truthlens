@@ -1,0 +1,209 @@
+{
+  "description": "TruthLens 기본 정확도 테스트를 위한 다양한 한국어 텍스트 데이터셋",
+  "version": "1.0",
+  "total_samples": 20,
+  "human_samples": 10,
+  "ai_samples": 10,
+  "samples": [
+    {
+      "id": "human_001",
+      "text": "어제 친구랑 강남 갔는데 진짜 사람 개많더라 ㅋㅋ 맛집 찾으려고 한시간 넘게 돌아다녔는데 결국 그냥 편의점 삼각김밥 먹었음... 근데 의외로 맛있었어? 요즘 편의점 음식들 퀄리티 진짜 좋아진듯",
+      "ground_truth": "human",
+      "category": "casual_conversation",
+      "style": "informal",
+      "length": "short",
+      "difficulty": "easy",
+      "notes": "일상 대화체, 인터넷 슬랭, 자연스러운 불완전성"
+    },
+    {
+      "id": "human_002",
+      "text": "오늘은 제가 최근에 다녀온 제주도 여행에 대해 이야기해보려고 합니다. 사실 코로나 때문에 몇 년 만에 가는 여행이라 설렘도 컸지만 한편으로는 걱정도 많았어요. 특히 렌터카 운전이 처음이라 긴장됐는데, 막상 해보니 생각보다 괜찮더라고요. 첫째 날에는 성산일출봉에 갔는데, 일출을 보려면 새벽 5시에 일어나야 한다는 걸 몰랐어요.",
+      "ground_truth": "human",
+      "category": "blog_post",
+      "style": "personal_narrative",
+      "length": "medium",
+      "difficulty": "medium",
+      "notes": "개인 경험담, 자연스러운 감정 표현, 실수와 깨달음"
+    },
+    {
+      "id": "human_003",
+      "text": "정부는 오늘 2024년 경제정책 방향을 발표하며 디지털 전환 가속화와 탄소중립 달성을 위한 구체적 로드맵을 제시했다. 특히 중소기업의 디지털 혁신을 지원하기 위해 1조 원 규모의 펀드 조성을 추진한다고 밝혔다. 정부 관계자는 \"글로벌 경제 불확실성 속에서도 우리 경제의 구조적 경쟁력을 강화하는 데 중점을 둘 것\"이라고 말했다.",
+      "ground_truth": "human",
+      "category": "news_article",
+      "style": "objective_reporting",
+      "length": "medium",
+      "difficulty": "medium",
+      "notes": "뉴스 기사 문체, 인용구 포함, 객관적 어조"
+    },
+    {
+      "id": "human_004",
+      "text": "본 연구는 한국어 자연어 처리에서 BERT 모델의 성능 개선 방안을 제시한다. 기존 연구들이 단순히 모델 크기를 확장하는 데 초점을 맞춘 반면, 본 연구에서는 한국어의 교착어적 특성을 고려한 토크나이저 개선과 도메인 특화 사전 훈련을 통해 더 효율적인 접근법을 모색하였다. 실험 결과, 제안된 방법이 기존 모델 대비 F1 점수에서 평균 3.2% 향상을 보였다.",
+      "ground_truth": "human",
+      "category": "academic_paper",
+      "style": "academic_formal",
+      "length": "medium",
+      "difficulty": "hard",
+      "notes": "학술 논문 문체, 전문 용어, 연구 방법론 언급"
+    },
+    {
+      "id": "human_005",
+      "text": "안녕하세요, 김 대리님. 어제 회의에서 논의된 마케팅 전략 건에 대해 추가 검토 의견을 말씀드리고자 합니다. 제안해주신 SNS 광고 집행 계획은 전반적으로 우수하나, 타겟 연령층 설정 부분에서 일부 보완이 필요할 것 같습니다. 특히 20대 후반~30대 초반 고객층의 구매 패턴 분석 데이터를 추가로 검토해보시면 좋을 것 같습니다. 내일 오전 회의 전까지 관련 자료를 준비해 주시기 바랍니다.",
+      "ground_truth": "human",
+      "category": "business_email",
+      "style": "formal_business",
+      "length": "medium",
+      "difficulty": "medium",
+      "notes": "비즈니스 이메일, 존댓말, 구체적 요청사항"
+    },
+    {
+      "id": "human_006",
+      "text": "바람이 차가워지는 가을 저녁, 나는 혼자 공원 벤치에 앉아 떨어지는 낙엽을 바라보고 있었다. 사랑했던 사람과의 이별 후 처음 맞는 계절의 변화였다. 그때까지만 해도 나는 몰랐다. 상실이라는 것이 단순히 무언가를 잃는 것이 아니라, 남겨진 빈자리를 매워나가는 긴 여행의 시작이라는 것을. 노란 은행잎 하나가 내 어깨 위에 살포시 내려앉았다.",
+      "ground_truth": "human",
+      "category": "literary_fiction",
+      "style": "literary_narrative",
+      "length": "medium",
+      "difficulty": "hard",
+      "notes": "문학적 표현, 감정적 깊이, 은유적 표현"
+    },
+    {
+      "id": "human_007",
+      "text": "방금 본 영화 완전 최악이었음 😭 예고편은 되게 재밌어 보였는데 진짜 스토리 개연성이 1도 없음... 주인공이 갑자기 슈퍼히어로가 되는 게 말이 되냐고 ㅜㅜ 돈 아까워 죽겠다 진짜로",
+      "ground_truth": "human",
+      "category": "social_media",
+      "style": "emotional_complaint",
+      "length": "short",
+      "difficulty": "easy",
+      "notes": "SNS 문체, 이모지 사용, 감정적 표현, 줄임말"
+    },
+    {
+      "id": "human_008",
+      "text": "오늘은 김치찌개 만드는 법을 알려드릴게요! 먼저 돼지고기 200g을 한입 크기로 썰어주세요. 그 다음에 신김치를 먹기 좋은 크기로 썰고요. 팬에 기름 두르고 돼지고기부터 볶아주세요. 고기가 어느정도 익으면 김치를 넣고 같이 볶아주시고... 아, 참고로 김치는 너무 많이 볶으면 텁텁해지니까 적당히만 하세요. 제가 처음 만들 때 이것 때문에 실패했거든요 ㅠㅠ",
+      "ground_truth": "human",
+      "category": "recipe_tutorial",
+      "style": "instructional_personal",
+      "length": "medium",
+      "difficulty": "easy",
+      "notes": "요리 레시피, 개인 경험 추가, 친근한 어조"
+    },
+    {
+      "id": "human_009",
+      "text": "개인적으로 이 영화는 올해 본 최고의 작품이었다고 생각합니다. 특히 주인공의 심리 변화를 보여주는 연출이 정말 섬세했어요. 처음에는 평범한 로맨스 영화인 줄 알았는데, 중반부터 반전이 시작되면서 완전히 다른 장르로 바뀌더라고요. 배우들의 연기력도 훌륭했지만, 무엇보다 음악과 영상미가 정말 인상적이었습니다. 다만 러닝타임이 좀 긴 편이라 지루해하실 분들도 있을 것 같아요.",
+      "ground_truth": "human",
+      "category": "movie_review",
+      "style": "subjective_review",
+      "length": "medium",
+      "difficulty": "medium",
+      "notes": "영화 리뷰, 주관적 의견, 균형 잡힌 평가"
+    },
+    {
+      "id": "human_010",
+      "text": "최근에 React 18의 새로운 기능들을 프로젝트에 적용해보고 있는데, 확실히 성능 면에서 개선이 많이 되었네요. 특히 Concurrent Features가 인상적이었습니다. Suspense와 조합해서 사용하니까 사용자 경험이 훨씬 부드러워졌어요. 다만 기존 코드를 마이그레이션하는 과정에서 몇 가지 이슈가 있었는데, 특히 useEffect의 동작 방식이 조금 바뀐 부분에서 시행착오가 있었습니다. 그래도 전반적으로는 만족스럽네요.",
+      "ground_truth": "human",
+      "category": "tech_blog",
+      "style": "technical_personal",
+      "length": "medium",
+      "difficulty": "medium",
+      "notes": "기술 블로그, 개인 경험, 전문 용어와 일상 언어 혼재"
+    },
+    {
+      "id": "ai_001",
+      "text": "안녕하세요. 본 문서는 신입 사원을 위한 회사 규정 안내서입니다. 근무 시간은 오전 9시부터 오후 6시까지이며, 점심시간은 12시부터 1시까지입니다. 연차 사용 시에는 최소 3일 전에 상급자의 승인을 받아야 합니다. 회사 내에서는 정장 착용이 원칙이며, 캐주얼 복장은 금요일에만 허용됩니다. 기타 문의사항이 있으시면 인사팀으로 연락 바랍니다.",
+      "ground_truth": "ai",
+      "category": "formal_notice",
+      "style": "institutional_formal",
+      "length": "medium",
+      "difficulty": "easy",
+      "notes": "공식 안내문, 완벽한 문법, 규칙적 구조"
+    },
+    {
+      "id": "ai_002",
+      "text": "인공지능 기술의 발전은 현대 사회에 혁신적인 변화를 가져오고 있습니다. 머신러닝과 딥러닝 기술을 통해 컴퓨터는 인간의 학습 능력을 모방할 수 있게 되었습니다. 이러한 기술은 의료, 금융, 교육, 교통 등 다양한 분야에서 활용되고 있으며, 특히 데이터 분석과 패턴 인식 분야에서 탁월한 성능을 보여주고 있습니다. 앞으로 인공지능 기술은 더욱 발전하여 우리의 일상생활을 더욱 편리하게 만들어 줄 것으로 예상됩니다.",
+      "ground_truth": "ai",
+      "category": "educational_content",
+      "style": "explanatory_formal",
+      "length": "medium",
+      "difficulty": "medium",
+      "notes": "교육적 설명, 체계적 구조, 전문 용어 나열"
+    },
+    {
+      "id": "ai_003",
+      "text": "새롭게 출시된 스마트워치 XYZ는 혁신적인 기능과 세련된 디자인을 겸비한 최고급 웨어러블 디바이스입니다. 최신 센서 기술을 통해 심박수, 혈압, 수면 패턴을 정확하게 모니터링할 수 있으며, 방수 기능과 긴 배터리 수명으로 일상생활에서 편리하게 사용할 수 있습니다. 또한 다양한 운동 모드와 건강 관리 앱을 통해 사용자의 건강한 라이프스타일을 지원합니다. 지금 주문하시면 특별 할인 혜택을 받으실 수 있습니다.",
+      "ground_truth": "ai",
+      "category": "product_description",
+      "style": "marketing_copy",
+      "length": "medium",
+      "difficulty": "easy",
+      "notes": "제품 소개, 마케팅 문구, 이점 나열"
+    },
+    {
+      "id": "ai_004",
+      "text": "최근 발표된 경제 지표에 따르면, 국내 소비자 물가 상승률이 전월 대비 0.3% 증가한 것으로 나타났습니다. 이는 전문가들의 예상치인 0.2%를 상회하는 수치입니다. 주요 상승 요인으로는 유가 상승과 식료품 가격 인상이 지적되고 있습니다. 한편, 정부는 물가 안정을 위한 추가 대책 마련을 검토 중이라고 밝혔습니다. 경제 전문가들은 이러한 물가 상승 추세가 당분간 지속될 것으로 전망한다고 분석했습니다.",
+      "ground_truth": "ai",
+      "category": "news_summary",
+      "style": "objective_reporting",
+      "length": "medium",
+      "difficulty": "medium",
+      "notes": "뉴스 요약, 객관적 어조, 전문가 의견 인용"
+    },
+    {
+      "id": "ai_005",
+      "text": "현대 사회에서 환경 보호의 중요성은 더욱 증대되고 있습니다. 기후 변화와 환경 오염 문제는 전 세계적으로 심각한 과제가 되었으며, 이를 해결하기 위해서는 개인과 사회 전체의 노력이 필요합니다. 일상생활에서 실천할 수 있는 환경 보호 방법으로는 에너지 절약, 재활용, 대중교통 이용 등이 있습니다. 또한 친환경 제품 사용과 일회용품 사용 줄이기도 중요한 실천 방안입니다. 우리 모두가 작은 실천부터 시작한다면 더 나은 미래를 만들 수 있을 것입니다.",
+      "ground_truth": "ai",
+      "category": "essay",
+      "style": "persuasive_formal",
+      "length": "medium",
+      "difficulty": "medium",
+      "notes": "에세이 형태, 논리적 구조, 권고사항 제시"
+    },
+    {
+      "id": "ai_006",
+      "text": "API 개발 시 RESTful 설계 원칙을 준수하는 것이 중요합니다. HTTP 메서드를 적절히 사용하여 GET은 조회, POST는 생성, PUT은 수정, DELETE는 삭제 작업에 활용해야 합니다. URL 구조는 명사를 사용하고 계층적으로 설계하며, 상태 코드를 정확히 반환해야 합니다. 또한 JSON 형태의 데이터 교환과 적절한 인증 및 권한 관리를 통해 보안을 강화해야 합니다. 버전 관리와 문서화도 API 개발의 중요한 요소입니다.",
+      "ground_truth": "ai",
+      "category": "technical_documentation",
+      "style": "technical_formal",
+      "length": "medium",
+      "difficulty": "hard",
+      "notes": "기술 문서, 전문 용어, 체계적 설명"
+    },
+    {
+      "id": "ai_007",
+      "text": "지금 바로 가입하고 특별한 혜택을 경험해보세요! 프리미엄 서비스 첫 달 무료 체험과 함께 추가 적립금까지 드립니다. 더 나은 라이프스타일을 위한 완벽한 솔루션을 제공하며, 24시간 고객 지원 서비스로 언제든지 도움을 받을 수 있습니다. 한정된 기간 동안만 제공되는 특별 이벤트이니 놓치지 마세요. 간편한 온라인 가입으로 즉시 혜택을 받아보실 수 있습니다.",
+      "ground_truth": "ai",
+      "category": "marketing_copy",
+      "style": "promotional",
+      "length": "medium",
+      "difficulty": "easy",
+      "notes": "마케팅 카피, 행동 유도, 혜택 강조"
+    },
+    {
+      "id": "ai_008",
+      "text": "Q: 비밀번호를 잊어버렸을 때 어떻게 해야 하나요? A: 로그인 페이지에서 '비밀번호 찾기' 버튼을 클릭하신 후, 가입 시 등록하신 이메일 주소를 입력해 주세요. 해당 이메일로 비밀번호 재설정 링크가 발송됩니다. Q: 회원 탈퇴는 어떻게 하나요? A: 마이페이지 > 설정 > 회원탈퇴 메뉴에서 탈퇴 절차를 진행하실 수 있습니다. 탈퇴 전 유의사항을 반드시 확인해 주세요.",
+      "ground_truth": "ai",
+      "category": "faq_response",
+      "style": "customer_service",
+      "length": "medium",
+      "difficulty": "easy",
+      "notes": "FAQ 답변, 단계별 안내, 고객 서비스 어조"
+    },
+    {
+      "id": "ai_009",
+      "text": "어느 작은 마을에 한 소년이 살고 있었습니다. 그 소년은 매일 숲속에서 신비로운 빛을 보곤 했습니다. 어느 날 용기를 내어 빛의 근원을 찾아 나선 소년은 숲 깊은 곳에서 마법의 나무를 발견했습니다. 나무는 소년에게 말했습니다. '네가 진정으로 원하는 것이 무엇인지 알려주면 소원을 들어주겠다.' 소년은 한참 생각한 후 대답했습니다. '마을 사람들이 모두 행복했으면 좋겠어요.' 그 순간 나무에서 따뜻한 빛이 퍼져나갔습니다.",
+      "ground_truth": "ai",
+      "category": "creative_story",
+      "style": "fairy_tale",
+      "length": "medium",
+      "difficulty": "medium",
+      "notes": "창작 이야기, 동화적 구조, 교훈적 메시지"
+    },
+    {
+      "id": "ai_010",
+      "text": "본 분석 보고서는 2024년 상반기 모바일 앱 시장 동향을 종합적으로 검토한 결과입니다. 전년 동기 대비 게임 카테고리는 15% 성장한 반면, 교육 앱은 8% 감소했습니다. 사용자 행동 패턴 분석 결과, 평균 앱 사용 시간이 증가했으나 신규 앱 다운로드는 감소하는 추세를 보였습니다. 이러한 데이터를 바탕으로 향후 시장 전략 수립 시 기존 사용자 유지에 더욱 집중할 필요가 있다고 판단됩니다.",
+      "ground_truth": "ai",
+      "category": "analysis_report",
+      "style": "business_analytical",
+      "length": "medium",
+      "difficulty": "hard",
+      "notes": "분석 리포트, 데이터 기반, 전문적 결론"
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+{
+  "metadata": {
+    "generated_at": "2025-09-29T09:29:07.392Z",
+    "test_files": [
+      "baseline-test-2025-09-29T09-29-01.json",
+      "mode-independence-2025-09-29T09-29-05.json",
+      "performance-benchmark-2025-09-29T08-39-41.json"
+    ],
+    "total_issues": 4,
+    "critical_issues": 1
+  },
+  "system_health": {
+    "overall_score": "76.3",
+    "health_grade": "C",
+    "health_status": "FAIR",
+    "component_scores": {
+      "accuracy": 52.5,
+      "independence": 100,
+      "performance": 100
+    },
+    "weights": {
+      "accuracy": 0.5,
+      "independence": 0.3,
+      "performance": 0.2
+    }
+  },
+  "issues_summary": {
+    "total_issues": 4,
+    "critical": 1,
+    "high": 2,
+    "medium": 1,
+    "low": 0
+  },
+  "detailed_issues": [
+    {
+      "severity": "CRITICAL",
+      "category": "accuracy",
+      "issue": "Lite 모드 AI 탐지 완전 실패",
+      "details": "AI 탐지율: 0.0% (기대값: >80%)",
+      "impact": "Lite 모드가 AI 생성 텍스트를 전혀 탐지하지 못함",
+      "recommendation": "Lite 모드 알고리즘 긴급 점검 및 수정 필요"
+    },
+    {
+      "severity": "HIGH",
+      "category": "accuracy",
+      "issue": "전체 정확도 기준치 미달",
+      "details": "전체 정확도: 52.5% (기대값: >80%)",
+      "impact": "시스템 신뢰성 저하, 사용자 신뢰도 하락",
+      "recommendation": "모델 성능 튜닝 및 데이터 재학습 검토"
+    },
+    {
+      "severity": "HIGH",
+      "category": "accuracy",
+      "issue": "Lite 모드 정확도 기준치 미달",
+      "details": "Lite 정확도: 50% (기대값: >70%)",
+      "impact": "빠른 분석 모드의 신뢰성 문제",
+      "recommendation": "Lite 모드 최적화 또는 임계값 조정"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "accuracy",
+      "issue": "Pro 모드 정확도 개선 필요",
+      "details": "Pro 정확도: 55% (기대값: >85%)",
+      "impact": "정밀 분석 모드의 성능 부족",
+      "recommendation": "Pro 모드 알고리즘 개선 및 파라미터 튜닝"
+    }
+  ],
+  "test_results": {
+    "baseline_accuracy": {
+      "summary": {
+        "overall_accuracy": "52.5",
+        "lite_accuracy": 50,
+        "pro_accuracy": 55,
+        "lite_ai_detection": "0.0",
+        "pro_ai_detection": "70.0",
+        "test_samples": 20
+      },
+      "critical_issues": [
+        {
+          "severity": "CRITICAL",
+          "category": "accuracy",
+          "issue": "Lite 모드 AI 탐지 완전 실패",
+          "details": "AI 탐지율: 0.0% (기대값: >80%)",
+          "impact": "Lite 모드가 AI 생성 텍스트를 전혀 탐지하지 못함",
+          "recommendation": "Lite 모드 알고리즘 긴급 점검 및 수정 필요"
+        },
+        {
+          "severity": "HIGH",
+          "category": "accuracy",
+          "issue": "전체 정확도 기준치 미달",
+          "details": "전체 정확도: 52.5% (기대값: >80%)",
+          "impact": "시스템 신뢰성 저하, 사용자 신뢰도 하락",
+          "recommendation": "모델 성능 튜닝 및 데이터 재학습 검토"
+        },
+        {
+          "severity": "HIGH",
+          "category": "accuracy",
+          "issue": "Lite 모드 정확도 기준치 미달",
+          "details": "Lite 정확도: 50% (기대값: >70%)",
+          "impact": "빠른 분석 모드의 신뢰성 문제",
+          "recommendation": "Lite 모드 최적화 또는 임계값 조정"
+        },
+        {
+          "severity": "MEDIUM",
+          "category": "accuracy",
+          "issue": "Pro 모드 정확도 개선 필요",
+          "details": "Pro 정확도: 55% (기대값: >85%)",
+          "impact": "정밀 분석 모드의 성능 부족",
+          "recommendation": "Pro 모드 알고리즘 개선 및 파라미터 튜닝"
+        }
+      ],
+      "detailed_analysis": {
+        "lite_mode": {
+          "accuracy": {
+            "accuracy": "50.00",
+            "correct": 10,
+            "total": 20
+          },
+          "performance": {
+            "avg": "575.70",
+            "median": "584.50",
+            "p95": 682,
+            "min": 415,
+            "max": 682
+          },
+          "analysis": {
+            "categories": {
+              "casual_conversation": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "blog_post": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "news_article": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "academic_paper": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "business_email": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "literary_fiction": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "social_media": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "recipe_tutorial": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "movie_review": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "tech_blog": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "formal_notice": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "educational_content": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "product_description": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "news_summary": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "essay": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "technical_documentation": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "marketing_copy": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "faq_response": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "creative_story": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "analysis_report": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              }
+            },
+            "difficulties": {
+              "easy": {
+                "correct": 3,
+                "total": 7,
+                "accuracy": "42.86"
+              },
+              "medium": {
+                "correct": 5,
+                "total": 9,
+                "accuracy": "55.56"
+              },
+              "hard": {
+                "correct": 2,
+                "total": 4,
+                "accuracy": "50.00"
+              }
+            }
+          }
+        },
+        "pro_mode": {
+          "accuracy": {
+            "accuracy": "55.00",
+            "correct": 11,
+            "total": 20
+          },
+          "performance": {
+            "avg": "760.45",
+            "median": "768.50",
+            "p95": 866,
+            "min": 630,
+            "max": 866
+          },
+          "analysis": {
+            "categories": {
+              "casual_conversation": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "blog_post": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "news_article": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "academic_paper": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "business_email": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "literary_fiction": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "social_media": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "recipe_tutorial": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "movie_review": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "tech_blog": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "formal_notice": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "educational_content": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "product_description": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "news_summary": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "essay": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "technical_documentation": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "marketing_copy": {
+                "correct": 0,
+                "total": 1,
+                "accuracy": "0.00"
+              },
+              "faq_response": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "creative_story": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              },
+              "analysis_report": {
+                "correct": 1,
+                "total": 1,
+                "accuracy": "100.00"
+              }
+            },
+            "difficulties": {
+              "easy": {
+                "correct": 4,
+                "total": 7,
+                "accuracy": "57.14"
+              },
+              "medium": {
+                "correct": 5,
+                "total": 9,
+                "accuracy": "55.56"
+              },
+              "hard": {
+                "correct": 2,
+                "total": 4,
+                "accuracy": "50.00"
+              }
+            }
+          }
+        },
+        "mode_comparison": {
+          "accuracy_difference": "5.00",
+          "avg_time_difference": "184.75"
+        }
+      }
+    },
+    "mode_independence": {
+      "summary": {
+        "independence_rate": 100,
+        "successful_tests": 20,
+        "total_tests": 25,
+        "avg_drift": 0,
+        "max_drift": 0
+      },
+      "issues": [],
+      "detailed_analysis": {
+        "drift_statistics": {
+          "avg": "0.0000",
+          "median": "0.0000",
+          "max": "0.0000",
+          "min": "0.0000",
+          "p95": "0.0000"
+        },
+        "probability_statistics": {
+          "lite1": {
+            "avg": "44.00",
+            "min": 44,
+            "max": 44
+          },
+          "pro": {
+            "avg": "74.00",
+            "min": 74,
+            "max": 74
+          },
+          "lite2": {
+            "avg": "44.00",
+            "min": 44,
+            "max": 44
+          }
+        }
+      }
+    },
+    "performance_benchmark": {
+      "summary": {
+        "success_rate": 100,
+        "throughput_rps": 52.85,
+        "lite_avg_time": 0,
+        "pro_avg_time": 0,
+        "p95_response_time": 0,
+        "concurrent_users": 5
+      },
+      "issues": [],
+      "detailed_analysis": {
+        "mode_performance": {
+          "lite": {
+            "avg": 0
+          },
+          "pro": {
+            "avg": 0
+          }
+        },
+        "threshold_results": {
+          "thresholds": {
+            "success_rate": 95,
+            "lite_avg_time": 500,
+            "pro_avg_time": 1000,
+            "throughput_rps": 10,
+            "p95_response_time": 2000
+          },
+          "checks": {
+            "success_rate": true,
+            "lite_performance": true,
+            "pro_performance": true,
+            "throughput": true,
+            "p95_response": true
+          },
+          "overall_status": "PASS",
+          "passed_checks": 5,
+          "total_checks": 5
+        },
+        "cache_analysis": {
+          "initial": {},
+          "final": {},
+          "efficiency": null
+        }
+      }
+    }
+  },
+  "recommendations": {
+    "immediate_actions": [
+      "Lite 모드 알고리즘 긴급 점검 및 수정 필요"
+    ],
+    "high_priority": [
+      "모델 성능 튜닝 및 데이터 재학습 검토",
+      "Lite 모드 최적화 또는 임계값 조정"
+    ],
+    "medium_priority": [
+      "Pro 모드 알고리즘 개선 및 파라미터 튜닝"
+    ]
+  }
+}

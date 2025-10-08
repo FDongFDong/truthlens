@@ -1,0 +1,446 @@
+name: E2E Tests
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'frontend/**'
+      - 'backend/**'
+      - '.github/workflows/e2e-tests.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - 'backend/**'
+      - '.github/workflows/e2e-tests.yml'
+  schedule:
+    # 매일 새벽 3시에 전체 E2E 테스트 실행
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      test_suite:
+        description: '실행할 테스트 스위트'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - basic
+          - ui
+          - performance
+          - accessibility
+      browsers:
+        description: '테스트할 브라우저'
+        required: false
+        default: 'chromium,firefox'
+        type: string
+
+env:
+  NODE_VERSION: '20'
+  PNPM_VERSION: '8.15.0'
+
+jobs:
+  # 변경 감지 및 테스트 필요 여부 확인
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      frontend: ${{ steps.changes.outputs.frontend }}
+      backend: ${{ steps.changes.outputs.backend }}
+      e2e: ${{ steps.changes.outputs.e2e }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v2
+        id: changes
+        with:
+          filters: |
+            frontend:
+              - 'frontend/**'
+            backend:
+              - 'backend/**'
+            e2e:
+              - 'frontend/tests/e2e/**'
+              - 'frontend/playwright.config.ts'
+
+  # 기본 E2E 테스트 (PR 및 푸시 시)
+  e2e-basic:
+    runs-on: ubuntu-latest
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true' || needs.changes.outputs.e2e == 'true' || github.event_name == 'workflow_dispatch'
+
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+        shard: [1/2, 2/2]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: |
+            frontend/package-lock.json
+            backend/package-lock.json
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Install frontend dependencies
+        working-directory: ./frontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Install backend dependencies
+        working-directory: ./backend
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        working-directory: ./frontend
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Build frontend
+        working-directory: ./frontend
+        run: pnpm run build
+
+      - name: Start services
+        working-directory: ./frontend
+        run: |
+          # 백엔드 Mock 서버 시작
+          cd ../backend && pnpm run dev:mock &
+
+          # 프론트엔드 프로덕션 서버 시작
+          pnpm run preview &
+
+          # 서비스 시작 대기
+          sleep 10
+
+      - name: Run E2E tests
+        working-directory: ./frontend
+        env:
+          CI: true
+          TEST_ENV: ci
+          PLAYWRIGHT_SHARD: ${{ matrix.shard }}
+        run: pnpm test:e2e --project=${{ matrix.browser }} --reporter=blob
+
+      - name: Upload blob report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blob-report-${{ matrix.browser }}-${{ matrix.shard }}
+          path: frontend/blob-report/
+          retention-days: 1
+
+  # 성능 테스트 (별도 Job)
+  e2e-performance:
+    runs-on: ubuntu-latest
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true' || github.event_name == 'schedule' || github.event.inputs.test_suite == 'performance' || github.event.inputs.test_suite == 'all'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js & pnpm
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Install dependencies
+        working-directory: ./frontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright
+        working-directory: ./frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: Build and start services
+        working-directory: ./frontend
+        run: |
+          pnpm run build
+          pnpm run preview &
+          cd ../backend && pnpm run dev:mock &
+          sleep 15
+
+      - name: Run performance tests
+        working-directory: ./frontend
+        env:
+          CI: true
+          TEST_ENV: ci
+        run: pnpm test:e2e --project=performance
+
+      - name: Upload performance results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-results
+          path: |
+            frontend/test-results/performance/
+            frontend/test-results/reports/
+          retention-days: 7
+
+      - name: Comment performance results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = './frontend/test-results/performance/history.json';
+
+            if (fs.existsSync(path)) {
+              const history = JSON.parse(fs.readFileSync(path, 'utf8'));
+              const latest = history[history.length - 1];
+
+              const comment = `## 🚀 성능 테스트 결과
+
+              | 메트릭 | 값 | 상태 |
+              |--------|----|----- |
+              | 페이지 로드 | ${latest.metrics.pageLoad.toFixed(0)}ms | ${latest.metrics.pageLoad < 3000 ? '✅' : '❌'} |
+              | Lite 분석 | ${latest.metrics.liteAnalysis.toFixed(0)}ms | ${latest.metrics.liteAnalysis < 2000 ? '✅' : '❌'} |
+              | Pro 분석 | ${latest.metrics.proAnalysis.toFixed(0)}ms | ${latest.metrics.proAnalysis < 5000 ? '✅' : '❌'} |
+              | 메모리 사용량 | ${(latest.metrics.memoryUsage / 1024 / 1024).toFixed(1)}MB | ${latest.metrics.memoryUsage < 50 * 1024 * 1024 ? '✅' : '❌'} |
+
+              🔗 [전체 성능 보고서](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})`;
+
+              github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: comment
+              });
+            }
+
+  # 접근성 테스트
+  e2e-accessibility:
+    runs-on: ubuntu-latest
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true' || github.event.inputs.test_suite == 'accessibility' || github.event.inputs.test_suite == 'all'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js & pnpm
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Install dependencies
+        working-directory: ./frontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright
+        working-directory: ./frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: Start services
+        working-directory: ./frontend
+        run: |
+          pnpm run build
+          pnpm run preview &
+          cd ../backend && pnpm run dev:mock &
+          sleep 15
+
+      - name: Run accessibility tests
+        working-directory: ./frontend
+        env:
+          CI: true
+          TEST_ENV: ci
+        run: pnpm test:e2e --project=accessibility
+
+      - name: Upload accessibility results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: accessibility-results
+          path: |
+            frontend/test-results/
+            frontend/playwright-report/
+          retention-days: 7
+
+  # 크로스 브라우저 테스트 (전체)
+  e2e-cross-browser:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule' || github.event.inputs.test_suite == 'all'
+
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+        device: [Desktop, Mobile]
+        exclude:
+          - browser: webkit
+            device: Mobile  # Mobile Safari는 별도로 테스트
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js & pnpm
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Install dependencies
+        working-directory: ./frontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        working-directory: ./frontend
+        run: npx playwright install --with-deps
+
+      - name: Start services
+        working-directory: ./frontend
+        run: |
+          pnpm run build
+          pnpm run preview &
+          cd ../backend && pnpm run dev:mock &
+          sleep 15
+
+      - name: Run cross-browser tests
+        working-directory: ./frontend
+        env:
+          CI: true
+          TEST_ENV: ci
+        run: |
+          if [ "${{ matrix.device }}" = "Desktop" ]; then
+            pnpm test:e2e --project=${{ matrix.browser }}
+          else
+            pnpm test:e2e --project="Mobile Chrome" --project="Mobile Safari"
+          fi
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-browser-${{ matrix.browser }}-${{ matrix.device }}
+          path: |
+            frontend/test-results/
+            frontend/playwright-report/
+          retention-days: 7
+
+  # 리포트 병합 및 결과 발행
+  merge-reports:
+    runs-on: ubuntu-latest
+    needs: [e2e-basic]
+    if: always()
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js & pnpm
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Install dependencies
+        working-directory: ./frontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Download blob reports
+        uses: actions/download-artifact@v4
+        with:
+          path: frontend/all-blob-reports
+          pattern: blob-report-*
+          merge-multiple: true
+
+      - name: Merge into HTML Report
+        working-directory: ./frontend
+        run: npx playwright merge-reports --reporter html ./all-blob-reports
+
+      - name: Upload HTML report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report/
+          retention-days: 14
+
+      - name: Deploy report to GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: frontend/playwright-report
+          destination_dir: e2e-report/${{ github.run_number }}
+
+  # Slack 알림 (실패 시)
+  notify-failure:
+    runs-on: ubuntu-latest
+    needs: [e2e-basic, e2e-performance, e2e-accessibility]
+    if: failure() && (github.event_name == 'schedule' || github.ref == 'refs/heads/main')
+
+    steps:
+      - name: Notify Slack on failure
+        uses: 8398a7/action-slack@v3
+        with:
+          status: failure
+          channel: '#dev-alerts'
+          fields: repo,message,commit,author,action,eventName,ref,workflow
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+  # 성공 시 배지 업데이트
+  update-badge:
+    runs-on: ubuntu-latest
+    needs: [e2e-basic, e2e-performance, e2e-accessibility]
+    if: success() && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Update README badge
+        uses: schneegans/dynamic-badges-action@v1.6.0
+        with:
+          auth: ${{ secrets.GIST_SECRET }}
+          gistID: ${{ secrets.GIST_ID }}
+          filename: truthlens-e2e-badge.json
+          label: E2E Tests
+          message: passing
+          color: green
+
+  # 테스트 메트릭 수집 (Datadog/기타 모니터링)
+  collect-metrics:
+    runs-on: ubuntu-latest
+    needs: [e2e-basic, e2e-performance]
+    if: always() && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Download test results
+        uses: actions/download-artifact@v4
+        with:
+          name: performance-results
+          path: ./performance-results
+
+      - name: Send metrics to monitoring
+        run: |
+          # 성능 메트릭을 모니터링 서비스로 전송
+          # (예: Datadog, New Relic, 자체 모니터링 시스템)
+          if [ -f "./performance-results/history.json" ]; then
+            echo "성능 메트릭 전송 중..."
+            # curl -X POST "https://api.monitoring.com/metrics" \
+            #   -H "Authorization: Bearer ${{ secrets.MONITORING_TOKEN }}" \
+            #   -d @./performance-results/history.json
+          fi

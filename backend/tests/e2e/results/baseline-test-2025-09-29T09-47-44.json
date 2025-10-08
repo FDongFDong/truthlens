@@ -1,0 +1,328 @@
+{
+  "timestamp": "2025-09-29T09:47:44.398Z",
+  "dataset_info": {
+    "total_samples": 20,
+    "human_samples": 10,
+    "ai_samples": 10
+  },
+  "lite_mode": [
+    {
+      "id": "human_001",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "casual_conversation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "human_002",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "blog_post",
+      "difficulty": "medium"
+    },
+    {
+      "id": "human_003",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "news_article",
+      "difficulty": "medium"
+    },
+    {
+      "id": "human_004",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "academic_paper",
+      "difficulty": "hard"
+    },
+    {
+      "id": "human_005",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "business_email",
+      "difficulty": "medium"
+    },
+    {
+      "id": "human_006",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "literary_fiction",
+      "difficulty": "hard"
+    },
+    {
+      "id": "human_007",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "social_media",
+      "difficulty": "easy"
+    },
+    {
+      "id": "human_008",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "recipe_tutorial",
+      "difficulty": "easy"
+    },
+    {
+      "id": "human_009",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "movie_review",
+      "difficulty": "medium"
+    },
+    {
+      "id": "human_010",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "tech_blog",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ai_001",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "formal_notice",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ai_002",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "educational_content",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ai_003",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "product_description",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ai_004",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "news_summary",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ai_005",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "essay",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ai_006",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "technical_documentation",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ai_007",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "marketing_copy",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ai_008",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "faq_response",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ai_009",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "creative_story",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ai_010",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "analysis_report",
+      "difficulty": "hard"
+    }
+  ],
+  "pro_mode": [
+    {
+      "id": "human_001",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "casual_conversation",
+      "difficulty": "easy"
+    },
+    {
+      "id": "human_002",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "blog_post",
+      "difficulty": "medium"
+    },
+    {
+      "id": "human_003",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "news_article",
+      "difficulty": "medium"
+    },
+    {
+      "id": "human_004",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "academic_paper",
+      "difficulty": "hard"
+    },
+    {
+      "id": "human_005",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "business_email",
+      "difficulty": "medium"
+    },
+    {
+      "id": "human_006",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "literary_fiction",
+      "difficulty": "hard"
+    },
+    {
+      "id": "human_007",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "social_media",
+      "difficulty": "easy"
+    },
+    {
+      "id": "human_008",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "recipe_tutorial",
+      "difficulty": "easy"
+    },
+    {
+      "id": "human_009",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "movie_review",
+      "difficulty": "medium"
+    },
+    {
+      "id": "human_010",
+      "error": "fetch failed",
+      "ground_truth": "human",
+      "category": "tech_blog",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ai_001",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "formal_notice",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ai_002",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "educational_content",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ai_003",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "product_description",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ai_004",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "news_summary",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ai_005",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "essay",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ai_006",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "technical_documentation",
+      "difficulty": "hard"
+    },
+    {
+      "id": "ai_007",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "marketing_copy",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ai_008",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "faq_response",
+      "difficulty": "easy"
+    },
+    {
+      "id": "ai_009",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "creative_story",
+      "difficulty": "medium"
+    },
+    {
+      "id": "ai_010",
+      "error": "fetch failed",
+      "ground_truth": "ai",
+      "category": "analysis_report",
+      "difficulty": "hard"
+    }
+  ],
+  "summary": {
+    "lite_mode": {
+      "accuracy": {
+        "accuracy": "NaN",
+        "correct": 0,
+        "total": 0
+      },
+      "performance": {
+        "avg": "NaN",
+        "median": "NaN"
+      },
+      "analysis": {
+        "categories": {},
+        "difficulties": {}
+      }
+    },
+    "pro_mode": {
+      "accuracy": {
+        "accuracy": "NaN",
+        "correct": 0,
+        "total": 0
+      },
+      "performance": {
+        "avg": "NaN",
+        "median": "NaN"
+      },
+      "analysis": {
+        "categories": {},
+        "difficulties": {}
+      }
+    },
+    "mode_comparison": {
+      "accuracy_difference": "NaN",
+      "avg_time_difference": "NaN"
+    }
+  }
+}

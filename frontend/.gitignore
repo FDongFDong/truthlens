@@ -1,0 +1,85 @@
+# Dependencies
+node_modules/
+.pnpm-debug.log*
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnp.*
+
+# Production builds
+dist/
+build/
+.vercel/
+.netlify/
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+.env.test
+
+# Development tools
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testing
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+junit.xml
+
+# Cache directories
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+.vite/
+node_modules/.cache/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor backups
+*.bak
+*.tmp
+*.temp
+
+# Bundle analyzer
+bundle-analyzer/
+stats.json
+
+# Storybook
+storybook-static/
+
+# PWA
+workbox-*.js
+sw.js
+
+# Local development
+.local/
+.temp/
+
+# Lock files (choose one)
+# yarn.lock
+# package-lock.json
+# pnpm-lock.yaml

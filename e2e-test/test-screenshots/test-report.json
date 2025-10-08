@@ -1,0 +1,348 @@
+{
+  "testUrl": "https://8b4cdf527de5.ngrok-free.app",
+  "timestamp": "2025-10-03T09:44:30.113Z",
+  "testResults": {
+    "pageLoad": "✅ PASS",
+    "textInput": "✅ PASS",
+    "analysisExecution": "✅ PASS",
+    "resultsPage": "✅ PASS",
+    "networkRequests": "✅ PASS",
+    "consoleErrors": "✅ PASS",
+    "aiProbabilityDisplayed": "❌ FAIL"
+  },
+  "aiProbability": null,
+  "percentageMatches": [
+    "47.0%",
+    "95.0%",
+    "47.0%",
+    "47.0%",
+    "95.0%",
+    "95.0%",
+    "30%",
+    "70%",
+    "100%",
+    "100.0%",
+    "95.0%",
+    "62.0%",
+    "100%",
+    "79%",
+    "59%"
+  ],
+  "networkLog": [
+    {
+      "type": "request",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health",
+      "method": "GET",
+      "timestamp": "2025-10-03T09:44:12.168Z"
+    },
+    {
+      "type": "request",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health/metrics",
+      "method": "GET",
+      "timestamp": "2025-10-03T09:44:12.169Z"
+    },
+    {
+      "type": "response",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health/metrics",
+      "status": 200,
+      "timestamp": "2025-10-03T09:44:12.257Z",
+      "body": {
+        "memory": {
+          "used": 42,
+          "total": 45,
+          "percentage": 95
+        },
+        "cpu": {
+          "usage": 96,
+          "load": [
+            7.67,
+            7.94,
+            5.91
+          ]
+        },
+        "requests": {
+          "total": 6,
+          "success": 6,
+          "error": 0,
+          "averageResponseTime": 0
+        },
+        "uptime": 7410,
+        "timestamp": "2025-10-03T09:44:12.202Z"
+      }
+    },
+    {
+      "type": "response",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health",
+      "status": 200,
+      "timestamp": "2025-10-03T09:44:12.258Z",
+      "body": {
+        "success": true,
+        "message": "Health check completed",
+        "data": {
+          "status": "healthy",
+          "timestamp": "2025-10-03T09:44:12.204Z",
+          "uptime": 7410,
+          "version": "1.0.0",
+          "environment": "development",
+          "services": {
+            "database": "healthy",
+            "redis": "healthy",
+            "ai_service": "healthy"
+          },
+          "metrics": {
+            "memory_usage": {
+              "used": 43,
+              "total": 45,
+              "percentage": 95
+            },
+            "cpu_usage": 0,
+            "request_count": 0
+          }
+        },
+        "timestamp": "2025-10-03T09:44:12.204Z",
+        "requestId": "e5f6bdc2-66da-447d-aa5c-1fedd2482541"
+      }
+    },
+    {
+      "type": "request",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/v1/truthlens/analyze",
+      "method": "POST",
+      "timestamp": "2025-10-03T09:44:20.791Z"
+    },
+    {
+      "type": "request",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/v1/results/cc765313cd326ca5dbc16a8e41f07f8d156e0f044f33c130e90e11400382b410?mode=lite",
+      "method": "GET",
+      "timestamp": "2025-10-03T09:44:21.421Z"
+    },
+    {
+      "type": "response",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/v1/truthlens/analyze",
+      "status": 200,
+      "timestamp": "2025-10-03T09:44:21.370Z",
+      "body": {
+        "id": "58de4dc1-737b-454a-8166-033bc0909699",
+        "textHash": "cc765313cd326ca5dbc16a8e41f07f8d156e0f044f33c130e90e11400382b410",
+        "aiProbability": 47,
+        "confidence": 0.95,
+        "mode": "lite",
+        "analyzedAt": "2025-10-03T09:44:21.305Z",
+        "processingTimeMs": 458,
+        "modelInfo": {
+          "name": "TruthLens-Korean-Hybrid",
+          "version": "1.0.0",
+          "type": "hybrid"
+        },
+        "textMetrics": {
+          "characterCount": 36,
+          "wordCount": 9,
+          "sentenceCount": 1,
+          "avgSentenceLength": 36,
+          "vocabularyDiversity": 0.6200000000000001,
+          "syntaxComplexity": 1,
+          "posTagging": [],
+          "wordFrequency": [],
+          "koreanSpecific": {
+            "particlePattern": 0.4444,
+            "endingComplexity": 0,
+            "hanjaRatio": 0,
+            "loanwordRatio": 0.1111111111111111
+          }
+        }
+      }
+    },
+    {
+      "type": "response",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/v1/results/cc765313cd326ca5dbc16a8e41f07f8d156e0f044f33c130e90e11400382b410?mode=lite",
+      "status": 200,
+      "timestamp": "2025-10-03T09:44:21.850Z",
+      "body": {
+        "success": true,
+        "data": {
+          "result": {
+            "id": "58de4dc1-737b-454a-8166-033bc0909699",
+            "textHash": "cc765313cd326ca5dbc16a8e41f07f8d156e0f044f33c130e90e11400382b410",
+            "aiProbability": 47,
+            "confidence": 0.95,
+            "mode": "lite",
+            "analyzedAt": "2025-10-03T09:44:21.305Z",
+            "processingTimeMs": 458,
+            "modelInfo": {
+              "name": "TruthLens-Korean-Hybrid",
+              "version": "1.0.0",
+              "type": "hybrid"
+            },
+            "textMetrics": {
+              "characterCount": 36,
+              "wordCount": 9,
+              "sentenceCount": 1,
+              "avgSentenceLength": 36,
+              "vocabularyDiversity": 0.6200000000000001,
+              "syntaxComplexity": 1,
+              "posTagging": [],
+              "wordFrequency": [],
+              "koreanSpecific": {
+                "particlePattern": 0.4444,
+                "endingComplexity": 0,
+                "hanjaRatio": 0,
+                "loanwordRatio": 0.1111111111111111
+              }
+            }
+          },
+          "cachedAt": "2025-10-03T09:44:21.305Z",
+          "expiresAt": "2025-10-04T09:44:21.305Z"
+        },
+        "timestamp": "2025-10-03T09:44:21.448Z",
+        "requestId": "e8663720-3485-4ab3-8dd2-1a76ad21998e"
+      }
+    },
+    {
+      "type": "request",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/v1/results/cc765313cd326ca5dbc16a8e41f07f8d156e0f044f33c130e90e11400382b410?mode=lite",
+      "method": "GET",
+      "timestamp": "2025-10-03T09:44:26.890Z"
+    },
+    {
+      "type": "request",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health",
+      "method": "GET",
+      "timestamp": "2025-10-03T09:44:26.890Z"
+    },
+    {
+      "type": "request",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health/metrics",
+      "method": "GET",
+      "timestamp": "2025-10-03T09:44:26.890Z"
+    },
+    {
+      "type": "response",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/v1/results/cc765313cd326ca5dbc16a8e41f07f8d156e0f044f33c130e90e11400382b410?mode=lite",
+      "status": 200,
+      "timestamp": "2025-10-03T09:44:26.977Z",
+      "body": {
+        "success": true,
+        "data": {
+          "result": {
+            "id": "58de4dc1-737b-454a-8166-033bc0909699",
+            "textHash": "cc765313cd326ca5dbc16a8e41f07f8d156e0f044f33c130e90e11400382b410",
+            "aiProbability": 47,
+            "confidence": 0.95,
+            "mode": "lite",
+            "analyzedAt": "2025-10-03T09:44:21.305Z",
+            "processingTimeMs": 458,
+            "modelInfo": {
+              "name": "TruthLens-Korean-Hybrid",
+              "version": "1.0.0",
+              "type": "hybrid"
+            },
+            "textMetrics": {
+              "characterCount": 36,
+              "wordCount": 9,
+              "sentenceCount": 1,
+              "avgSentenceLength": 36,
+              "vocabularyDiversity": 0.6200000000000001,
+              "syntaxComplexity": 1,
+              "posTagging": [],
+              "wordFrequency": [],
+              "koreanSpecific": {
+                "particlePattern": 0.4444,
+                "endingComplexity": 0,
+                "hanjaRatio": 0,
+                "loanwordRatio": 0.1111111111111111
+              }
+            }
+          },
+          "cachedAt": "2025-10-03T09:44:21.305Z",
+          "expiresAt": "2025-10-04T09:44:21.305Z"
+        },
+        "timestamp": "2025-10-03T09:44:26.931Z",
+        "requestId": "91f4f738-420f-4f92-b4e7-5c250c3e2d1b"
+      }
+    },
+    {
+      "type": "response",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health/metrics",
+      "status": 200,
+      "timestamp": "2025-10-03T09:44:26.994Z",
+      "body": {
+        "memory": {
+          "used": 42,
+          "total": 45,
+          "percentage": 95
+        },
+        "cpu": {
+          "usage": 90,
+          "load": [
+            7.2,
+            7.83,
+            5.91
+          ]
+        },
+        "requests": {
+          "total": 7,
+          "success": 7,
+          "error": 0,
+          "averageResponseTime": 0
+        },
+        "uptime": 7425,
+        "timestamp": "2025-10-03T09:44:26.933Z"
+      }
+    },
+    {
+      "type": "response",
+      "url": "https://8b4cdf527de5.ngrok-free.app/api/health",
+      "status": 200,
+      "timestamp": "2025-10-03T09:44:26.994Z",
+      "body": {
+        "success": true,
+        "message": "Health check completed",
+        "data": {
+          "status": "healthy",
+          "timestamp": "2025-10-03T09:44:26.936Z",
+          "uptime": 7425,
+          "version": "1.0.0",
+          "environment": "development",
+          "services": {
+            "database": "healthy",
+            "redis": "healthy",
+            "ai_service": "healthy"
+          },
+          "metrics": {
+            "memory_usage": {
+              "used": 43,
+              "total": 45,
+              "percentage": 95
+            },
+            "cpu_usage": 0,
+            "request_count": 0
+          }
+        },
+        "timestamp": "2025-10-03T09:44:26.936Z",
+        "requestId": "dca491c8-3165-4358-ae30-fb0746b8b03a"
+      }
+    }
+  ],
+  "consoleMessages": [
+    {
+      "type": "log",
+      "text": "🚀 폼 제출 이벤트 발생",
+      "timestamp": "2025-10-03T09:44:20.788Z"
+    },
+    {
+      "type": "log",
+      "text": "🎯 onSubmit 호출됨: {text: AI가 작성한 것 같은 매우 체계적이고 완벽한 한국어 문장입니다., mode: lite}",
+      "timestamp": "2025-10-03T09:44:20.788Z"
+    },
+    {
+      "type": "log",
+      "text": "📡 API 요청 시작: {text: AI가 작성한 것 같은 매우 체계적이고 완벽한 한국어 문장입니다., mode: lite}",
+      "timestamp": "2025-10-03T09:44:20.789Z"
+    },
+    {
+      "type": "log",
+      "text": "✅ API 응답 받음: {id: 58de4dc1-737b-454a-8166-033bc0909699, textHash: cc765313cd326ca5dbc16a8e41f07f8d156e0f044f33c130e90e11400382b410, aiProbability: 47, confidence: 0.95, mode: lite}",
+      "timestamp": "2025-10-03T09:44:21.371Z"
+    }
+  ],
+  "screenshotsDir": "/Users/goodblock/Project/TruthLens/e2e-test/test-screenshots"
+}
