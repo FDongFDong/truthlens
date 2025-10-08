@@ -1,5 +1,9 @@
 # TruthLens
 
+# 프로젝트 개요
+> 🧠 이 프로젝트는 '바이브코딩(Vibe Coding)' 방식으로 진행되었으며,
+> 단순한 기능 구현을 넘어 도메인 이해와 시스템적 시야를 확장하기 위한 학습 프로젝트입니다.
+
 > 한국어 텍스트의 AI 작성 확률을 분석하고 개선 제안을 제공하는 웹 애플리케이션
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
